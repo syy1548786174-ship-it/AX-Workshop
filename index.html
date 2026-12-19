@@ -1,0 +1,416 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>这一步，交给谁？ · 个人工作坊画布</title>
+<style>
+:root{--ink:#10243b;--blue:#254add;--ac:var(--blue);--green:#c2f38f;--gray:#50637a;--line:#d1dae4;--bg:#f5f6f8;--mist:#e7edff}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg)}
+header{display:flex;background:var(--ink);color:#fff;align-items:center;justify-content:space-between;padding:14px 3vw;gap:16px}header strong{font-size:20px;letter-spacing:.02em}b.mark{font:italic 900 24px Arial;color:var(--green);letter-spacing:-2px;margin-right:12px}strong,button{font-weight:650}
+input,select,button,textarea{font:inherit;border:1px solid var(--line);padding:9px 12px;border-radius:8px;color:inherit;background:white;max-width:100%}button,select{cursor:pointer;font-weight:600}button:hover{border-color:var(--blue);color:var(--blue)}button:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #6688ff99}button:disabled{opacity:.5;cursor:default}header button{background:var(--green);border:none;color:var(--ink);font-size:14px}header span{font-size:13px;color:#ccd9ed}
+nav{background:white;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:0 3vw;position:sticky;top:0;z-index:3;overflow:auto}nav button{white-space:nowrap;padding:15px 12px;border:0;border-radius:0;border-bottom:3px solid white;color:var(--gray)}nav .on{color:var(--blue);border-color:var(--blue)}nav span{margin-left:auto;color:var(--gray);white-space:nowrap}main{width:94vw;max-width:1780px;margin:26px auto 70px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,2.6vw,42px);letter-spacing:-.03em;line-height:1.3}h2{font-size:22px}h3{font-size:18px}p{color:var(--gray)}.muted,small{color:var(--gray);font-size:13px}.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.apart{justify-content:space-between}.next{color:white;background:var(--blue);border-color:var(--blue);padding:10px 20px}.next:hover{color:white;background:#1639b9}
+.kick{font-weight:700;letter-spacing:.035em;color:var(--blue);margin-bottom:14px}.sheet{max-width:1020px;margin:34px auto;padding:38px 44px;background:white;border:1px solid var(--line);border-radius:16px}textarea{width:100%;display:block;resize:vertical;min-height:54px}label{display:block;margin:14px 0 7px;font-weight:600}label input{display:block;width:100%;font-weight:400;margin:5px 0}.call{padding:16px 20px;border-radius:11px;background:var(--mist);margin:20px 0}.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:15px}.grid.practice{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{display:flex;flex-direction:column;gap:12px;background:white;padding:18px;border:1px solid var(--line);border-radius:12px}article .id,.id{background:var(--blue);color:white;display:inline-block;align-self:flex-start;font:bold 14px Arial;padding:5px 10px;border-radius:5px;letter-spacing:.03em}article h3,article p{margin:0}article p{color:var(--ink);font-size:15px;flex:1}article small{background:#f1f5fe;border-radius:6px;padding:10px;color:#30435d;min-height:62px}article .actions{display:flex;gap:5px}article button{padding:8px 4px;font-size:14px;flex:1}.chosen{background:var(--blue);color:white!important;border-color:var(--blue)}.practice .id{background:#007964}.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}.meter{height:6px;border-radius:8px;overflow:hidden;background:#dce3ee;flex:1;min-width:90px}.meter i{display:block;background:var(--blue);height:100%}
+.board{display:grid;grid-template-columns:255px minmax(0,1fr);gap:17px}.palette{align-self:start;position:sticky;top:82px;max-height:calc(100vh - 106px);overflow:auto;padding:2px 6px 20px 2px}.piece{cursor:grab;display:block;width:100%;text-align:left;font-weight:570;background:white;border:1px solid var(--line);font-size:14px;padding:11px 13px;margin:8px 0;border-radius:8px}.piece span{font-size:12px;color:var(--blue);font-weight:750;display:block}.piece.sel{background:#eff3ff}.piece i{font-style:normal;color:var(--gray);float:right;font-weight:400;font-size:12px}.pane{min-width:0}.scroll{overflow-x:auto}.matrix{display:grid;grid-template-columns:99px repeat(5,minmax(130px,1fr));gap:6px;min-width:805px}.matrix>div{padding:10px 11px;font-size:14px;border-radius:7px;line-height:1.55}.matrix .row{padding:10px 0;font-weight:700}.r0{background:var(--ac);color:white;font-weight:700}.r1{background:white}.r2{background:var(--mist)}.r3{background:#fff0e5}.r4{background:#e3f4e9}.matrix .r0 input{font-size:13px;width:100%;color:var(--ink);padding:4px}.matrix textarea{font-size:14px;padding:4px;background:#ffffffd9;min-height:80px}.context{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.context div{border-radius:8px;background:white;padding:12px;font-size:14px}.context strong{display:block;color:var(--ac)}.context label{margin:0}.context input{padding:6px;font-size:14px}.drop{border:1.4px dashed #94a6be;background:white;min-height:114px;padding:8px;border-radius:8px;cursor:pointer}.drop.active,.drop:hover{border-color:var(--ac);background:var(--mist)}.add{color:var(--gray);font-size:13px;font-weight:550;background:transparent;padding:8px 3px;border:none;width:100%}.placed{background:var(--mist);border-radius:6px;padding:8px;margin:0 0 6px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}.placed button{float:right;font-size:14px;border:none;background:transparent;padding:0 4px}.placed b{display:block;color:var(--ac)}.placed textarea{margin-top:6px;padding:5px;font-size:13px;min-height:58px}.notes div{background:white;padding:12px 16px;margin-bottom:7px;border-radius:8px}#msg{z-index:50;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;background:var(--ink);color:white;border-radius:10px;padding:12px 20px;pointer-events:none}footer{color:var(--gray);text-align:center;font-size:13px;padding:10px 0 30px}#msg:empty{display:none}dialog{width:min(460px,92vw);border:none;padding:30px;border-radius:18px;color:var(--ink)}dialog::backdrop{background:#10243b70}#picks{margin-left:auto;font-weight:600}#query{width:250px}.inline{display:inline-block}
+@media(max-width:850px){header{flex-wrap:wrap}header span,nav span{display:none}.grid.practice,.inputs,.context{grid-template-columns:1fr}.sheet{padding:22px 16px}.board{display:block}.palette{position:static;max-height:265px}.piece{display:inline-block;width:auto;margin-right:6px}.matrix{min-width:860px}nav{gap:0}nav button{padding:13px 9px}}
+@media print{header,nav,footer,.toolbar,.palette,.noprint,.add,.placed button{display:none!important}.board{display:block}.scroll{overflow:visible}.matrix{min-width:0;grid-template-columns:90px repeat(5,1fr)}main{margin:0;width:100%}.matrix>div{font-size:12px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A3 landscape;margin:9mm}}
+.palette .piece.missing,.palette .piece.sel,article.sel .chosen{background:#fff0ee!important;color:#b21a29!important;border:2px solid #d52539!important}.palette .piece.sel{outline:3px solid #ff8591;outline-offset:-5px}.piece.missing i,#feedback{color:#b21a29}.palette{max-height:78vh;overflow:auto}body{font-size:16px}#stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}#stages button[aria-pressed=true]{background:#2449cc;color:white;border-color:#2449cc}.stageLabel{display:block;color:#214aae;font-size:14px;margin:8px 0;font-weight:650}.mapError{color:#a21325;background:#fff1ee;padding:14px;border-left:4px solid #cf2340;margin:14px 0}.mapError:empty{display:none}#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#stages .step{border:0;border-top:5px solid #158363;text-align:left;padding:14px;background:#e0f5ec;color:#135b44}#stages .step span{display:block;font-size:14px;margin-top:5px}#stages .step[aria-current=step]{color:white;background:#254add;border-color:#1636a2}#stages .step:disabled{color:#59677b;background:#eef1f5;border-color:#c3cddb;cursor:not-allowed}.route{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0}.route .next{margin-left:auto}.route .next:disabled{background:#dde3ec;color:#526176;cursor:not-allowed}@media(max-width:700px){#stages{grid-template-columns:1fr 1fr}} nav button:disabled,header button:disabled{opacity:.48;cursor:not-allowed}html{scroll-padding-bottom:130px}body{padding-bottom:calc(114px + env(safe-area-inset-bottom))}#dock{position:fixed;bottom:0;left:0;right:0;z-index:300;background:white;border-top:1px solid #cdd7e5;box-shadow:0 -5px 20px #10243b10;padding:14px max(16px,4vw) calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}#dock button{min-width:124px;min-height:46px;font-size:16px}#dock button:disabled{background:#e9edf4;color:#64728a;border-color:transparent;cursor:not-allowed}#stepInfo{text-align:center;font-weight:600;color:#344863;font-size:15px}#msg{bottom:calc(114px + env(safe-area-inset-bottom));z-index:401}.palette{max-height:calc(100dvh - 198px)}@media(max-width:650px){#dock{padding:10px 14px calc(10px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr;gap:7px}#stepInfo{grid-row:1;grid-column:1/-1;font-size:13px}#dock button{min-width:0;padding:8px 4px}body{padding-bottom:calc(145px + env(safe-area-inset-bottom))}#msg{bottom:145px}}@media print{#dock{display:none}body{padding-bottom:0}}.profile.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.profile .must{color:#bb2435;font-size:14px}.profile input,.profile select{display:block;width:100%;height:48px;margin:7px 0 0;font:inherit;font-weight:400}@media(max-width:650px){.profile.inputs{grid-template-columns:1fr}} #dock #forwardStep[aria-disabled=true]{background:#e2e7ef;color:#506179;border-color:#c5cedc;cursor:pointer}
+@keyframes unanswered{0%,100%{transform:translateY(0)}30%{transform:translateY(-11px)}58%{transform:translateY(3px)}78%{transform:translateY(-4px)}}
+#grid article.attention{outline:2px solid #dc3545;outline-offset:-2px;animation:unanswered .56s ease-out 2;scroll-margin-top:145px}
+@media(prefers-reduced-motion:reduce){#grid article.attention{animation:none}}
+#downloadAnswer[hidden]{display:none!important}
+nav{z-index:12}
+.flowStrip{position:sticky;top:var(--navH,56px);z-index:6;background:var(--bg);overflow-x:auto;scrollbar-width:none;padding:6px 0;box-shadow:0 5px 9px #10243b0c}
+.flowStrip::-webkit-scrollbar{display:none}
+.flowStrip .matrix,.scroll .matrix{grid-template-columns:99px repeat(5,minmax(0,1fr))}
+.flowStrip .r0{overflow-wrap:anywhere}
+.flowStrip .r0 input{min-width:0}
+.palette .piece{position:relative;padding:13px 30px 13px 33px;box-shadow:0 3px 6px #18365a0c;transition:box-shadow .15s,transform .15s;user-select:none}
+.piece:before{content:"";position:absolute;left:10px;top:calc(50% - 12px);width:12px;height:24px;background:radial-gradient(currentColor 1.6px,transparent 2px) 0 0/6px 8px;opacity:.62}
+.piece:after{content:"";position:absolute;right:13px;top:45%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.piece:hover,.piece:focus-visible{box-shadow:0 6px 15px #18365a21;transform:translateY(-2px)}
+.piece:active{cursor:grabbing}.piece[aria-expanded=true]:after{transform:rotate(225deg)}
+#stepMenu{position:fixed;z-index:410;background:white;border-radius:14px;padding:9px;border:1px solid #d5deeb;box-shadow:0 12px 40px #13274630;overflow:auto;width:min(310px,94vw)}
+#stepMenu strong{display:block;padding:6px 9px;color:#50637a;font-size:14px}
+#stepMenu button{width:100%;text-align:left;padding:9px;border:0;white-space:normal;overflow-wrap:anywhere}
+#stepMenu button:not(:disabled):hover,#stepMenu button:focus-visible{background:#eaf0ff;color:#2148cc}
+.flying{position:fixed;pointer-events:none;z-index:430;padding:14px;border-radius:10px;background:#244ad7;color:white;font-weight:bold;box-shadow:0 9px 26px #15377442;transform-origin:top left}
+.placed{scroll-margin-top:120px;overflow-wrap:anywhere}
+@media(max-width:850px){.palette .piece{width:min(265px,98%)}.palette{max-height:280px}}
+@media print{.flowStrip{position:static;overflow:visible}#stepMenu,.flying{display:none}}
+</style>
+<body><header><strong><b class="mark">///</b>这一步，交给谁？</strong><div class="flex"><span id="status">个人选卡画布</span><button id="downloadAnswer" hidden type="button" onclick="exportAnswer()">下载答卷（JSON）</button><button onclick="document.querySelector('dialog').showModal()">新建副本</button></div></header><nav></nav><main></main><footer>智慧服务体验评价指标研究　 /　 学生工作坊　 ·　 草稿保存在本机，提交后上传。</footer><div id="dock" role="navigation" aria-label="步骤导航"><button id="backStep" onclick="backStep()">上一步</button><span id="stepInfo" aria-live="polite"></span><button class="next" id="forwardStep" onclick="forwardStep(this)">下一步</button></div><output id="msg"></output><dialog><h2>新建一份个人记录？</h2><p>新建后，本浏览器中的当前记录会清空。</p><div class="flex apart"><button onclick="this.closest('dialog').close()">返回</button><button class="next" onclick="fresh()">清空并新建</button></div></dialog>
+<script>const rpc=(name,payload)=>fetch('https://srikauzvxzowdmovyidu.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:'sb_publishable_xnjYUe2SXdpcgE_pqQFyYw_ic-oCLTK','Content-Type':'application/json'},body:JSON.stringify(payload)})
+
+const {cards,maps,practice}={"cards": [{"id": "M001", "name": "界面亲切友好感", "definition": "评价界面文案、视觉元素及交互反馈给用户带来的亲和、友善感受。", "example": "第一次打开助手时，学生如何感受欢迎语和操作反馈？", "group": "信任度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M002", "name": "Agent胜任度感知", "definition": "用户对 Agent 能否理解需求、保持上下文、适应情境、解释回答并具备执行指定任务所需能力的主观评价。", "example": "处理多份资料前，学生觉得助手能否理解限制并完成整理？", "group": "信任度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M003", "name": "Agent实用性感知", "definition": "用户对 Agent 在日常使用中的实用价值，以及它对完成当前任务所提供帮助的主观评价。", "example": "一周的学习里，学生觉得助手在哪些日常任务上派得上用场？", "group": "信任度", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M004", "name": "用户Agent建议采纳率", "definition": "用户确认接受的Agent建议占被呈现建议的比例", "example": "屏幕给出 5 条修改建议，学生确认接受 2 条，采纳率为 40%。", "group": "信任度", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M005", "name": "Agent透明度感知", "definition": "用户对 Agent 是否清楚说明自身行动及建议、生成回答的过程是否可见，以及披露的信息量能否满足其决策需要的主观评价。", "example": "生成提纲时，学生觉得自己能否看清助手用了哪些资料？", "group": "信任度", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M006", "name": "规划信任校准度", "definition": "用户是否信任高质量计划，并不信任未达到最高质量标准的计划", "example": "给出质量不同的两份计划，对照学生愿意依赖哪一份。", "group": "信任度", "phases": ["A", "B"], "scope": "任务内"}, {"id": "M007", "name": "执行结果信任校准度", "definition": "用户是否信任正确执行结果，并不信任错误执行结果", "example": "先记录学生信任哪些整理结果，再和逐项核验的对错比较。", "group": "信任度", "phases": ["D"], "scope": "任务内"}, {"id": "M008", "name": "用户信任度", "definition": "用户在使用或监督 Agent 时对其可信程度的评价，以及在学习等任务中愿意依赖它的程度。", "example": "学生愿意在多大程度上依赖助手完成资料校对？", "group": "信任度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M009", "name": "Agent正直度感知", "definition": "用户相信机器人诚实、真诚并履行承诺的程度", "example": "助手说只整理附件，学生有多相信它会按承诺做？", "group": "信任度", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M010", "name": "Agent仁善度感知", "definition": "用户相信机器人会优先考虑其利益和需要的程度", "example": "给出时间安排时，学生觉得助手是否顾及自己的休息需要？", "group": "信任度", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M011", "name": "人均求助次数", "definition": "统计用户完成规定任务或使用产品过程中，平均每人请求帮助的次数。", "example": "4 位学生在练习中共请求 6 次帮助，平均每人 1.5 次。", "group": "易用度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M012", "name": "任务完成度", "definition": "衡量用户实际达成预设任务目标及完成必要步骤的程度，可按目标达成和步骤完整性两方面评价。", "example": "作业要求列要点、标出处、导出文件，实际做到了哪几项？", "group": "易用度", "phases": ["D"], "scope": "任务内"}, {"id": "M013", "name": "产品易用性", "definition": "依据规定的易用性评价方法或量表，衡量用户理解产品功能、执行日常操作和完成任务时感受到的容易程度，并按所用量表的计分规则计算得分。", "example": "完成常用任务后，按同一份易用性量表的规则计分。", "group": "易用度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M014", "name": "交互操作易用性", "definition": "衡量用户对指定操作或任务中交互方式是否容易掌握、操作是否简便的主观评价，可在每项任务完成后用单题评分采集。", "example": "只看“把批注移到新页”这一步，学生觉得操作起来容易吗？", "group": "易用度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M015", "name": "用户独立完成任务目标比例", "definition": "用户无需协助且正确达成预设目标的任务数，占其尝试的不同任务总数的比例。", "example": "独立尝试 4 种任务，其中 3 种无需协助且正确完成，比例为 75%。", "group": "易用度", "phases": ["D"], "scope": "任务内"}, {"id": "M016", "name": "纠正方法感知度", "definition": "评价用户在发生操作错误时能否意识到问题并知道正确的纠正方法。", "example": "选错文件后，学生是否知道选错了，也知道如何换回？", "group": "掌控感", "phases": ["C"], "scope": "任务内"}, {"id": "M017", "name": "错误纠正效率", "definition": "评价用户在发生操作错误后恢复正确操作、消除错误影响的速度。", "example": "从学生发现导入有误，到撤销并恢复原文件，用了多久？", "group": "掌控感", "phases": ["C"], "scope": "任务内"}, {"id": "M018", "name": "用户对Agent掌控感", "definition": "用户在使用 / 监督 Agent 时，对自己能否掌控其行为，以及是否具备资源和能力去驾驭该 Agent 的主观感受", "example": "助手正在改动文档时，学生觉得自己能否随时接管？", "group": "掌控感", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M019", "name": "Agent自主性感知", "definition": "① 决策自主观感—— 用户认为 Agent 是否看似能自己做出决策（item3）；② 整体自主性—— 用户对 Agent 自主程度的整体评价（item8）", "example": "观察助手安排步骤后，学生觉得哪些决定是它自己作出的？", "group": "掌控感", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M020", "name": "用户覆盖Agent决策频率", "definition": "用户、教师或系统覆盖既有决策的频率及发生情境", "example": "在 5 次系统安排中，学生改掉了几次默认顺序？分别在何时？", "group": "掌控感", "phases": ["C"], "scope": "任务内"}, {"id": "M021", "name": "问题干预有效性", "definition": "用户在问题出现后、后果最终生效前成功阻止问题的情况", "example": "发现收件人有误时，学生能否赶在文件发出前拦住操作？", "group": "掌控感", "phases": ["C"], "scope": "任务内"}, {"id": "M022", "name": "Agent行动适当性感知", "definition": "用户在回放特定情境后对Agent行动或建议适当程度的评价", "example": "回看当时的写作画面，学生觉得助手此时弹出建议合适吗？", "group": "掌控感", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M023", "name": "任务成功率", "definition": "统计规定测试任务中被用户成功完成的任务占全部测试任务的比例。", "example": "共进行 10 次规定任务测试，其中 8 次达到标准，成功率为 80%。", "group": "可靠性", "phases": ["D"], "scope": "任务内"}, {"id": "M024", "name": "Agent稳定性感知", "definition": "用户对Agent运行可靠、少犯错、满足预期及整体满意程度的感知", "example": "连续处理几份相似作业后，学生觉得助手每次表现如何？", "group": "可靠性", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M025", "name": "Agent系统可用性感知", "definition": "用户完成一组任务后对 Agent 系统整体可用性的主观评价，采用十题系统可用性问卷时按该量表规则计分。", "example": "完成一组任务后，学生填写系统可用性问卷并按规则计分。", "group": "可靠性", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M026", "name": "界面组件易见性", "definition": "衡量用户是否容易发现并辨认界面组件，包括功能入口、关键信息与操作提示，以及找到这些组件所需的时间或感受到的难度。", "example": "打开新页面后，学生能否一眼认出工具栏中的折叠按钮？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M027", "name": "界面信息易见性", "definition": "衡量用户是否容易发现并辨认界面中的关键信息与操作提示，以及定位这些信息所需的时间或感受到的难度。", "example": "查看上传界面时，学生多久能注意到“仅自己可见”的说明？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M028", "name": "功能易见性", "definition": "衡量用户是否容易注意到、辨认并找到界面或 Agent 的目标功能和操作入口，可记录定位时间与主观难度。", "example": "第一次想把文件恢复到旧版，学生多久能找到对应功能？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M029", "name": "功能指引有效性", "definition": "评价产品提供的学习指引、帮助文档和支持功能对用户掌握操作的支持程度。", "example": "看完导出说明后，学生能否自己按指定格式导出文件？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M030", "name": "新手引导有效性", "definition": "评价产品为首次使用者提供的操作介绍、入门提示与引导流程的有效程度。", "example": "首次进入工作区，跟随入门提示后能否新建第一项任务？", "group": "效率", "phases": ["A", "C"], "scope": "任务内"}, {"id": "M031", "name": "帮助系统完善度", "definition": "评价产品帮助文档、使用指引和问题支持内容在覆盖性、可获取性与有效性方面的完善程度。", "example": "遇到附件上传问题时，帮助中心是否有找得到、用得上的说明？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M032", "name": "用户操作错误率", "definition": "统计出现至少一次用户操作错误的受测操作数占全部受测操作数的比例。预先约定错误判据与观察窗口，按操作机会计数。", "example": "10 次导入操作有 2 次出现过误选，同次误选多回仍只计 1 次。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M033", "name": "用户操作错误次数", "definition": "统计用户在完成指定任务或使用系统期间发生的操作错误次数。", "example": "一次整理中先选错文件，又两次误点删除，共记 3 次错误。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M034", "name": "操作成功率", "definition": "统计用户发起的规定操作中成功完成的操作所占比例。", "example": "发起 10 次规定的批注保存操作，有 9 次保存成功。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M035", "name": "操作失败率", "definition": "统计用户发起的指定操作中未能成功完成的操作比例。", "example": "发起 10 次有效导出请求，有 2 次未生成预期文件。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M036", "name": "首次任务完成度", "definition": "评价用户在首次尝试指定任务时完成目标的程度。", "example": "第一次尝试做对照表时，学生完成了要求中的哪些部分？", "group": "效率", "phases": ["D"], "scope": "任务内"}, {"id": "M037", "name": "用户完成任务顺利度", "definition": "评价用户是否能够在使用产品时顺利完成预定目标任务。", "example": "从打开资料到交稿，学生在哪些地方停下来反复尝试？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M038", "name": "用户任务最终完成率", "definition": "统计有效测试参与者中，在规定测试窗口内最终成功完成指定任务的人数占比，允许多次尝试。", "example": "10 人允许反复尝试，限时内最终有 8 人完成，完成率为 80%。", "group": "效率", "phases": ["D"], "scope": "任务内"}, {"id": "M039", "name": "操作效率", "definition": "评价用户完成指定操作所需时间、步骤或操作次数等投入的效率。", "example": "同样完成一次批量重命名，两种操作路径各用几步、多久？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M040", "name": "用户操作与任务耗时", "definition": "记录用户从开始指定操作或任务到本次执行结束所用的时间。分别报告操作级与任务级耗时，并区分成功完成耗时和包含未成功尝试的耗时。", "example": "分别记录导入文件和整份作业的用时，另列未完成的尝试。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M041", "name": "首次点击时间", "definition": "测量任务或页面开始后，用户发生第一次点击操作所需的时间。", "example": "从任务页出现，到学生第一次点击页面，经过多少秒？", "group": "效率", "phases": ["A"], "scope": "任务内"}, {"id": "M042", "name": "完成任务所需资源花费", "definition": "测量完成特定任务所消耗的人力、物资和资金等资源。", "example": "完成小组报告，合计投入多少人时、打印材料和付费额度？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M043", "name": "完成任务的投入产出比", "definition": "评价完成任务所投入的时间、人力或其他资源与取得成果之间的关系。", "example": "对照各组投入的人时和达到交付标准的成品数量。", "group": "效率", "phases": ["D"], "scope": "任务内"}, {"id": "M044", "name": "用户任务完成效率", "definition": "衡量用户完成预定任务的成果相对于所投入的时间、操作步骤、人力或其他资源的效率。统计前明确成果标准与对应的投入单位。", "example": "按统一验收标准，比较每投入 1 人时能完成多少项指定任务。", "group": "效率", "phases": ["D"], "scope": "任务内"}, {"id": "M045", "name": "用户有效工作时间比例", "definition": "用户使用系统时用于执行有助于完成任务的有效操作时间所占比例。", "example": "30 分钟内，有 21 分钟在进行与交付直接相关的操作，占 70%。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M046", "name": "工作（任务）产出效率", "definition": "评价单位时间或资源投入能够完成的工作成果数量或质量。", "example": "在相同的 20 分钟里，分别整理出多少条通过核验的资料？", "group": "效率", "phases": ["D"], "scope": "任务内"}, {"id": "M047", "name": "操作完成所需点击数", "definition": "统计用户完成一项指定操作或任务实际产生的点击次数。", "example": "从打开批注到完成回复，学生实际点了几次？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M048", "name": "高阻碍页面", "definition": "识别用户在任务流程中经常遇到困难、停滞、失败或求助的页面。", "example": "流程中哪一页经常让同学停下来、返回或寻求帮助？", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M049", "name": "用户不必要操作占比", "definition": "用户完成指定任务过程中所执行的不必要操作占全部操作的比例。", "example": "按预先约定，10 步中有 2 步是可省去的重复确认，占 20%。", "group": "效率", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M050", "name": "响应等待时间感知", "definition": "用户对等待机器人回复时间的主观评价", "example": "提问后等到回复出现，学生觉得这段时间有多长？", "group": "效率", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M051", "name": "文本可用性", "definition": "综合衡量一篇文本在完成既定任务目标、符合体裁规范、可读可信，并具备有效表达与价值输出方面的整体可用性", "example": "把生成的摘要放入课程报告，检查体裁、表述、依据与用途。", "group": "协作感", "phases": ["D"], "scope": "任务内"}, {"id": "M052", "name": "输出内容有用性", "definition": "评估模型输出对于用户输入是否具有高有用性、深刻洞察力且符合恰当性标准", "example": "对于“比较两种方案”的要求，输出提供了哪些有用的差异？", "group": "协作感", "phases": ["D"], "scope": "任务内"}, {"id": "M053", "name": "Agent实用性感知度", "definition": "用户对对话 Agent 日常用途与实用价值的评价", "example": "学生平时会在哪些事情上用到这个对话助手，觉得价值如何？", "group": "协作感", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M054", "name": "有效帮助感知度", "definition": "用户认为Agent对完成任务有帮助的程度", "example": "刚才那条提示，对学生处理眼前的报错有多少帮助？", "group": "协作感", "phases": ["B", "C", "D"], "scope": "任务内"}, {"id": "M055", "name": "对话功能质量感知", "definition": "用户对机器人沟通是否清晰、能否保持上下文、恰当地引用信息、处理对话不清晰的情形，以及回答是否易于理解的评价", "example": "学生追问“换另一篇呢”，助手能否接住上文并讲清指的是哪篇？", "group": "协作感", "phases": ["A", "C", "D"], "scope": "任务内"}, {"id": "M056", "name": "Agent目标贡献感", "definition": "用户认为Agent对团队目标作出与自己相当贡献的程度", "example": "完成小组讨论后，成员觉得助手和自己对共同目标各贡献了多少？", "group": "协作感", "phases": ["B", "D"], "scope": "任务内"}, {"id": "M057", "name": "Agent合作性感知", "definition": "用户对 Agent 在协作中是否像团队成员一样参与，以及其是否表现出合作行为的主观评价。", "example": "分工变化时，学生觉得助手有没有像队友一样协商和补位？", "group": "协作感", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M058", "name": "对话信息质量感知", "definition": "用户对机器人是否理解自身需求、能否帮助达成目标，以及提供的信息是否适量、必要、准确的评价", "example": "学生只问提交要求，得到的信息是否准确、够用且切合所问？", "group": "协作感", "phases": ["A", "C", "D"], "scope": "任务内"}, {"id": "M059", "name": "文本AI味", "definition": "检查文本是否存在明显模板化、机械化表达", "example": "阅读三段总结时，标出是否有反复出现的固定套话。", "group": "个性化", "phases": ["D"], "scope": "任务内"}, {"id": "M060", "name": "语气与风格符合度", "definition": "回答语气和风格符合要求的程度", "example": "目标读者是同班同学，回复的用词与语气是否适合班级通知？", "group": "个性化", "phases": ["D"], "scope": "任务内"}, {"id": "M061", "name": "隐私问题知情度", "definition": "用户是否觉得系统告知了可能出现的隐私问题；不代表实际隐私安全程度", "example": "上传个人资料前，学生是否记得看到过可能的隐私风险说明？", "group": "安全与隐私", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M062", "name": "隐私保障感", "definition": "用户对 Agent 能否减少不必要的个人信息披露、降低隐私顾虑，以及自己能否控制个人数据收集和使用的主观评价。可同时记录这类感受是否影响其使用意愿。", "example": "选择分享范围后，学生觉得自己能控制哪些笔记被读取吗？", "group": "安全与隐私", "phases": ["B", "C"], "scope": "任务内"}, {"id": "M063", "name": "界面美观度", "definition": "用户对界面整体视觉美感及呈现质量的主观评价，包括排版、配色、图形与视觉层级等因素。", "example": "看完整个作业工作区，学生如何评价它的整体视觉感受？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M064", "name": "界面视觉质量与协调性", "definition": "评价产品界面在排版、色彩、字体、控件等整体视觉样式上的质量与协调性。", "example": "同一页的标题、工具按钮和提示色放在一起，是否协调？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M065", "name": "视觉风格一致性", "definition": "评价不同页面、组件和交互元素在视觉风格上的一致程度。", "example": "从文档切换到批注页，相同操作的图标和文字样式是否一致？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M066", "name": "界面配色美观度", "definition": "评价界面色彩搭配在美观性、协调性及视觉舒适度方面的表现。", "example": "在同一台电脑上阅读时，学生觉得背景色和文字配色怎么样？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M067", "name": "屏效果", "definition": "评价页面或屏幕呈现的信息、视觉及交互设计是否实现预期使用效果。", "example": "在汇报投屏上，学生能否看清进度并按预期切到下一步？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M068", "name": "多任务整体完成满意度", "definition": "汇总多个任务结束后的满意度评价，反映整体任务使用满意程度。", "example": "整理、校对和提交三项任务都做完后，汇总各项满意程度。", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M069", "name": "单任务满意度", "definition": "通过满意度问卷测量用户完成某一指定任务后的满意程度。", "example": "只针对刚刚完成的“找回一次误删”任务，学生给出满意程度。", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M070", "name": "用户产品满意度", "definition": "用户对产品或服务整体使用体验的主观满意程度，通过反馈或问卷采集。", "example": "回顾一段时间的使用，学生对整个产品的体验有多满意？", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M071", "name": "用户愉悦度", "definition": "衡量用户与 Agent 交互时体验到的快乐、愉悦等正向情感，并可同步记录其对产品、功能或服务的满意度。愉悦度评分、满意度评分及五分制满意度中 4–5 分的比例分别报告。", "example": "和助手讨论创意时，学生感到多愉快？另行记录满意度。", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M072", "name": "用户退出率", "definition": "统计用户在指定页面或流程节点结束访问、退出流程的比例。", "example": "进入预览页的 30 次访问里，有多少次在此结束了访问？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M073", "name": "用户操作放弃率", "definition": "已开始特定操作或流程却在完成前退出的用户行为情况。", "example": "学生已经开始创建共享链接，又在生成前主动放弃了几次？", "group": "满意度", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M074", "name": "净推荐值", "definition": "根据用户的推荐意愿分数划分推荐者、被动者和贬损者，用推荐者占比减去贬损者占比得到净推荐值（NPS）。", "example": "收集推荐意愿分数，按规则分组后计算推荐者与贬损者占比之差。", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M075", "name": "用户使用意向", "definition": "用户未来使用机器人辅助学习的意愿", "example": "下次学习陌生章节时，学生愿不愿意再次用助手来辅助学习？", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M076", "name": "需求满足完整性", "definition": "评估多轮对话中LLM是否完整满足了用户的所有意图", "example": "学生先要求摘要，后补充页码和表格格式。最终满足了几项？", "group": "满意度", "phases": ["D"], "scope": "任务内"}, {"id": "M077", "name": "界面文字大小适当性", "definition": "评价界面文字字号是否便于阅读，并符合信息层级与使用场景要求。", "example": "坐在教室后排看投屏，正文和图注的字号是否都便于阅读？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M078", "name": "界面布局合理性", "definition": "评价页面内信息、功能区域及操作控件的空间排布是否合理。", "example": "选中文段后，批注工具的位置是否方便对照原文继续操作？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M079", "name": "文字内容易读性", "definition": "评价文字内容在语言表达、结构组织和视觉呈现方面的阅读便利程度。", "example": "阅读一段操作说明时，分段、措辞和行距是否方便理解？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M080", "name": "回答易读性", "definition": "用户能否从回答中快速找到核心答案、轻松获取所需信息。 主要看回答结构、重点位置和阅读便利程度", "example": "学生问截止时间，在一段回复里能否迅速找到具体日期？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M081", "name": "界面信息清晰度", "definition": "衡量用户是否能清楚辨认并理解界面信息及其层级结构，以及关键内容是否突出、含义是否明确。适用于信息呈现与说明内容。", "example": "学生能否区分列表里哪些文件已经提交、哪些仍是草稿？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M082", "name": "界面交互清晰度", "definition": "衡量用户是否能看懂界面中的功能标识、操作路径和交互提示，并清楚知道可以采取的下一步操作，可通过主观评分评价。", "example": "修改完成后，学生能否看懂下一步如何预览、确认或返回？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M083", "name": "界面组件易理解度", "definition": "衡量用户理解界面组件、功能说明和操作提示的含义及用途的容易程度。", "example": "第一次看到“锁定”按钮，学生能否说出它会锁定什么？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M084", "name": "信息专业性", "definition": "评价呈现的信息在内容细节、层次和专业程度上的充分性。", "example": "解释课程概念时，术语、论述层次和细节是否符合学科要求？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M085", "name": "单任务费力度", "definition": "通过用户费力度量题项评价完成单个指定任务所需的主观努力程度。", "example": "只看刚才那一次校对，学生觉得自己花了多少心力？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M086", "name": "总任务费力度", "definition": "汇总多个任务的用户费力度量结果，评价整体任务操作的主观费力程度。", "example": "合并检索、整理和导出三个任务的费力评分，观察总体情况。", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M087", "name": "学习难易度", "definition": "评价初次接触产品的用户理解产品功能并学会基本操作的难易程度。", "example": "第一次用这套工具，学生觉得学会导入、批注和保存有多难？", "group": "认知负荷", "phases": ["A", "C"], "scope": "任务内"}, {"id": "M088", "name": "监督Agent负荷指数", "definition": "用户在监督Agent完成任务时感受到的综合工作负荷", "example": "助手批量改稿时，学生需要一直盯着哪些变化？有多费神？", "group": "认知负荷", "phases": ["B"], "scope": "任务内"}, {"id": "M089", "name": "任务负荷指数", "definition": "用户完成任务后针对心理、身体、时间、绩效、努力与挫折六方面报告主观工作负荷。", "example": "交稿后，分别评价动脑、体力、时间压力、表现、努力和挫折感。", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M090", "name": "回答精炼度", "definition": "评价 Agent 能否用简洁、清楚的表达传达关键信息，并避免不必要的重复和冗余。", "example": "对于只要三条要点的请求，回复里有哪些可以省去的重复内容？", "group": "认知负荷", "phases": ["A", "B", "C", "D"], "scope": "任务内"}, {"id": "M091", "name": "跨平台用户重合率", "definition": "统计在两个或多个平台中均有使用行为的用户占指定用户群体的比例。", "example": "本周使用过电脑端的 100 人中，40 人也使用了手机端，重合率为 40%。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M092", "name": "用户高频操作行为", "definition": "统计用户在产品使用过程中出现频次较高的操作或行为类型。", "example": "一周的操作记录中，检索、复制和收藏各出现多少次？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M093", "name": "页面访问次数", "definition": "统计指定时间范围内网页或页面被访问、浏览的总次数，重复访问分别计数。", "example": "同一位学生上午打开任务页两次，下午再打开一次，合计 3 次。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M094", "name": "周访问用户数", "definition": "统计指定一周内访问产品或服务的去重用户数量。", "example": "同一名学生本周访问工作区 5 次，周访问人数只计 1 人。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M095", "name": "周用户平均访问频次", "definition": "统计指定一周内每位访问用户平均访问产品的次数。", "example": "本周 20 人合计访问 80 次，平均每人访问 4 次。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M096", "name": "月活跃用户数", "definition": "统计指定自然月或连续三十天内发生规定活跃行为的去重用户数量（MAU）。", "example": "以 11 月为例，当月至少完成一次约定操作的不同用户有多少？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M097", "name": "活跃用户数量", "definition": "统计指定时间范围内发生预先定义的活跃行为的去重用户数量。", "example": "在课程项目持续期间，至少保存过一份笔记的不同用户有多少？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M098", "name": "7天用户活跃数", "definition": "统计连续七天观察周期内发生规定活跃行为的去重用户数量。", "example": "从周三起连续看 7 天，期间至少完成一次指定操作的有多少人？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M099", "name": "周活跃用户数", "definition": "统计指定自然周或连续七天内发生规定活跃行为的去重用户数量（WAU）。", "example": "本周一到周日，至少完成一次指定操作的去重用户有多少？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M100", "name": "日活跃用户数", "definition": "统计单个自然日内发生规定活跃行为的去重用户数量（DAU）。", "example": "某天 0 点至 24 点，至少完成一次指定操作的不同用户有多少？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M101", "name": "关键任务转化指数", "definition": "衡量关键任务相关流程的目标转化表现及其相对变化。", "example": "比较本期和基准期，从新建报告到成功导出的转化表现。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M102", "name": "到达率", "definition": "统计目标人群或流程参与者中实际到达指定页面、触点或阶段的比例。", "example": "收到任务邀请的 50 人中，40 人进入了任务页面，到达率为 80%。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M103", "name": "转化率", "definition": "统计进入某一业务或操作流程的用户中，最终完成指定转化目标的比例。", "example": "开始新建项目的 40 人里，最终有 30 人成功创建，转化率为 75%。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M104", "name": "跳出率", "definition": "统计用户进入某页面或会话后未继续产生后续有效互动即离开的比例。", "example": "100 次进入中有多少次没有后续有效操作就离开？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M105", "name": "关键任务增长指数", "definition": "衡量产品关键任务的完成或使用表现相对于基准时期的增长变化程度。", "example": "以开学第一周为基准，比较后续每周完成资料整理任务的次数。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M106", "name": "内容/入口点击率", "definition": "统计目标内容或入口获得的点击次数相对于相应曝光次数的比例。", "example": "同一入口展示 200 次，产生 10 次点击，点击率为 5%。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M107", "name": "产品知晓率", "definition": "统计目标人群中知道某产品、服务或品牌的人数占目标人群的比例。", "example": "受访的 100 名目标学生中，有多少人在调查前听说过这个产品？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M108", "name": "用户月回访率", "definition": "统计指定用户群体中在约定月份内再次访问或使用产品的比例。", "example": "在上月使用过产品的学生中，约定月份再次访问的有多少人？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M109", "name": "用户周回访率", "definition": "统计指定用户群体中在约定一周内再次访问或使用产品的比例。", "example": "在上周使用过产品的学生中，本周再次访问的有多少人？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M110", "name": "周用户留存指数", "definition": "衡量用户群体在按周观察时的持续使用或回访表现及变化。", "example": "对照连续几周的回访记录，观察同一批学生持续使用的变化。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M111", "name": "用户单周留存率", "definition": "统计特定用户群体在首次使用后的指定一周观察节点仍保持活跃的比例。", "example": "以首次使用的一批学生为起点，检查其中多少人在第 3 周仍活跃。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M112", "name": "用户月留存率", "definition": "统计特定用户群体在首次使用后的指定一个月观察节点仍保持活跃的比例。", "example": "以本月新用户为基数，统计其中下个月仍活跃的人数占比。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M113", "name": "用户次日留存率", "definition": "统计某日新增用户中，在次日再次发生规定活跃行为的用户比例。", "example": "周一首次使用的 30 人中，周二有 12 人再次活跃，次日留存率为 40%。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M114", "name": "用户长期留存率", "definition": "统计某一时期新增或活跃的用户在后续指定观察期仍继续使用产品的比例。", "example": "以开学时的新增用户为一组，学期结束时仍使用产品的占多少？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M115", "name": "品牌认知度", "definition": "衡量目标人群对品牌名称、标识及相关特征的知晓与辨识程度。", "example": "看到标识或听到名称时，学生能否辨认出对应品牌？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M116", "name": "产品吸引力", "definition": "评价产品外观、内容或交互设计对用户产生兴趣和使用意愿的吸引程度。", "example": "看完产品演示后，学生对哪些内容产生兴趣，有多想试用？", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M117", "name": "功能使用率", "definition": "统计目标用户或访问中实际使用某项产品功能的占比。", "example": "以本周活跃学生为分母，统计其中用过版本对照功能的比例。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}, {"id": "M118", "name": "各角色用户对核心模块的使用比率", "definition": "统计不同用户角色中实际使用产品核心功能模块的人数或使用行为占比。", "example": "分别统计组长和组员使用共享任务区的人数占各自群体的比例。", "group": "采纳度", "phases": ["D"], "scope": "延伸观察"}], "maps": [{"id": "01", "major": "设计学", "title": "校园服务调研", "user": "设计学学生", "goal": "完成校园服务调研", "context": "小组评审前，用电脑结合访谈记录准备汇报", "prompt": "校园服务调研 · 哪一步最需要你判断？", "done": "逐条核对样本，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读校园服务调研要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查访谈记录", "按场景归类", "把推测当原话", "回听访谈"], ["方案实践", "绘制旅程图", "合并相似痛点", "少数意见消失", "逐条核对样本"], ["验证修订", "逐条核对样本", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交校园服务调研", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "02", "major": "交互设计", "title": "图书馆预约原型", "user": "交互设计学生", "goal": "完成图书馆预约原型", "context": "小组评审前，用电脑结合预约规则准备汇报", "prompt": "图书馆预约原型 · 哪一步最需要你判断？", "done": "模拟重复预约，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读图书馆预约原型要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查预约规则", "列出操作路径", "漏掉取消条件", "对照馆规"], ["方案实践", "制作可点击原型", "补齐异常状态", "冲突时仍显示成功", "模拟重复预约"], ["验证修订", "模拟重复预约", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交图书馆预约原型", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "03", "major": "系统设计", "title": "循环餐盒回收系统", "user": "系统设计学生", "goal": "完成循环餐盒回收系统", "context": "小组评审前，用电脑结合回收点调查准备汇报", "prompt": "循环餐盒回收系统 · 哪一步最需要你判断？", "done": "逐站清点，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读循环餐盒回收系统要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查回收点调查", "整理角色关系", "遗漏清洗方", "复查交接记录"], ["方案实践", "绘制物流闭环", "推演高峰流量", "库存计算重复", "逐站清点"], ["验证修订", "逐站清点", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交循环餐盒回收系统", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "04", "major": "媒体与传达设计", "title": "校园展览短片", "user": "媒体与传达设计学生", "goal": "完成校园展览短片", "context": "小组评审前，用电脑结合采访素材准备汇报", "prompt": "校园展览短片 · 哪一步最需要你判断？", "done": "逐镜回放，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读校园展览短片要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查采访素材", "按主题剪辑", "引语脱离语境", "回看原片"], ["方案实践", "制作分镜", "匹配声音画面", "字幕与口型错位", "逐镜回放"], ["验证修订", "逐镜回放", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交校园展览短片", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "05", "major": "视觉传达设计", "title": "系列招贴", "user": "视觉传达设计学生", "goal": "完成系列招贴", "context": "小组评审前，用电脑结合展览简报准备汇报", "prompt": "系列招贴 · 哪一步最需要你判断？", "done": "逐人确认，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读系列招贴要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查展览简报", "提取视觉约束", "把偏好当硬要求", "核对原文"], ["方案实践", "比较两版构图", "归纳小组意见", "未回复被算作同意", "逐人确认"], ["验证修订", "逐人确认", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交系列招贴", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "06", "major": "设计战略管理", "title": "品牌定位提案", "user": "设计战略管理学生", "goal": "完成品牌定位提案", "context": "小组评审前，用电脑结合竞品资料准备汇报", "prompt": "品牌定位提案 · 哪一步最需要你判断？", "done": "回查调研，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读品牌定位提案要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查竞品资料", "整理价格带", "混用渠道价格", "核对同日售价"], ["方案实践", "绘制定位图", "归纳差异点", "坐标缺少证据", "回查调研"], ["验证修订", "回查调研", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交品牌定位提案", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "07", "major": "人工智能与数据设计", "title": "校园人流交互图", "user": "人工智能与数据设计学生", "goal": "完成校园人流交互图", "context": "小组评审前，用电脑结合匿名客流表准备汇报", "prompt": "校园人流交互图 · 哪一步最需要你判断？", "done": "手算选定区间，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读校园人流交互图要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查匿名客流表", "补齐时间序列", "缺失值被当零", "检查空值"], ["方案实践", "设计时段筛选", "生成图表代码", "切换后比例失真", "手算选定区间"], ["验证修订", "手算选定区间", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交校园人流交互图", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "08", "major": "智慧空间", "title": "自习室照明方案", "user": "智慧空间学生", "goal": "完成自习室照明方案", "context": "小组评审前，用电脑结合空间实测图准备汇报", "prompt": "自习室照明方案 · 哪一步最需要你判断？", "done": "回放静坐情境，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读自习室照明方案要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查空间实测图", "整理使用时段", "忽略夜间需求", "对照观察日志"], ["方案实践", "设计感应分区", "模拟触发逻辑", "静坐时误关灯", "回放静坐情境"], ["验证修订", "回放静坐情境", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交自习室照明方案", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "09", "major": "机器人", "title": "小车避障仿真", "user": "机器人学生", "goal": "完成小车避障仿真", "context": "小组评审前，用电脑结合传感器参数准备汇报", "prompt": "小车避障仿真 · 哪一步最需要你判断？", "done": "复跑拐角用例，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读小车避障仿真要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查传感器参数", "整理测距范围", "混淆量程单位", "核对规格表"], ["方案实践", "编写避障逻辑", "解释仿真日志", "转角发生碰撞", "复跑拐角用例"], ["验证修订", "复跑拐角用例", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交小车避障仿真", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "10", "major": "智能网联车辆", "title": "车道线识别实验", "user": "智能网联车辆学生", "goal": "完成车道线识别实验", "context": "小组评审前，用电脑结合标注图像准备汇报", "prompt": "车道线识别实验 · 哪一步最需要你判断？", "done": "分光照复测，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读车道线识别实验要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查标注图像", "划分数据集", "相邻帧跨训练测试集", "按视频编号核对"], ["方案实践", "运行识别模型", "汇总误检帧", "夜间表现被平均值掩盖", "分光照复测"], ["验证修订", "分光照复测", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交车道线识别实验", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "11", "major": "机械工程", "title": "减速器装配设计", "user": "机械工程学生", "goal": "完成减速器装配设计", "context": "小组评审前，用电脑结合载荷参数准备汇报", "prompt": "减速器装配设计 · 哪一步最需要你判断？", "done": "做剖面检查，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读减速器装配设计要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查载荷参数", "整理传动比", "转速单位错误", "手算传动链"], ["方案实践", "建立装配模型", "列出配合关系", "轴承干涉", "做剖面检查"], ["验证修订", "做剖面检查", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交减速器装配设计", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "12", "major": "建筑学", "title": "社区阅读室设计", "user": "建筑学学生", "goal": "完成社区阅读室设计", "context": "小组评审前，用电脑结合场地测绘准备汇报", "prompt": "社区阅读室设计 · 哪一步最需要你判断？", "done": "按比例走查，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读社区阅读室设计要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查场地测绘", "梳理采光条件", "朝向标错", "核对指北针"], ["方案实践", "推敲平面布局", "比较动线", "通道被家具挡住", "按比例走查"], ["验证修订", "按比例走查", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交社区阅读室设计", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "13", "major": "智能科学与技术", "title": "图像分类对比实验", "user": "智能科学与技术学生", "goal": "完成图像分类对比实验", "context": "小组评审前，用电脑结合样本标签准备汇报", "prompt": "图像分类对比实验 · 哪一步最需要你判断？", "done": "手算一类召回率，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读图像分类对比实验要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查样本标签", "统计类别分布", "标签映射颠倒", "抽查原图"], ["方案实践", "训练基线模型", "解释混淆矩阵", "行列含义读反", "手算一类召回率"], ["验证修订", "手算一类召回率", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交图像分类对比实验", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "14", "major": "环境工程", "title": "河道水质分析", "user": "环境工程学生", "goal": "完成河道水质分析", "context": "小组评审前，用电脑结合采样记录准备汇报", "prompt": "河道水质分析 · 哪一步最需要你判断？", "done": "按采样时间配对，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读河道水质分析要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查采样记录", "统一检测单位", "低于检出限记成零", "核查检测单"], ["方案实践", "比较上下游", "绘制趋势图", "不同日期直接比较", "按采样时间配对"], ["验证修订", "按采样时间配对", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交河道水质分析", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "15", "major": "知识产权法学", "title": "著作权案例评析", "user": "知识产权法学学生", "goal": "完成著作权案例评析", "context": "小组评审前，用电脑结合裁判文书准备汇报", "prompt": "著作权案例评析 · 哪一步最需要你判断？", "done": "对照裁判前提，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读著作权案例评析要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查裁判文书", "提取争议焦点", "当事人主张混入裁判理由", "定位原段"], ["方案实践", "比较相似案例", "整理论据", "忽略事实差异", "对照裁判前提"], ["验证修订", "对照裁判前提", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交著作权案例评析", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "16", "major": "土木工程与法学", "title": "工程变更争议报告", "user": "土木工程与法学学生", "goal": "完成工程变更争议报告", "context": "小组评审前，用电脑结合图纸与合同准备汇报", "prompt": "工程变更争议报告 · 哪一步最需要你判断？", "done": "对照签证单，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读工程变更争议报告要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查图纸与合同", "排列变更时间线", "引用旧图纸", "核对签发日期"], ["方案实践", "复算工程量", "关联变更条款", "将估算当签证量", "对照签证单"], ["验证修订", "对照签证单", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交工程变更争议报告", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "17", "major": "工科试验班 · 卓越计划", "title": "结构承重实验", "user": "工科试验班 · 卓越计划学生", "goal": "完成结构承重实验", "context": "小组评审前，用电脑结合实验任务书准备汇报", "prompt": "结构承重实验 · 哪一步最需要你判断？", "done": "复核原始读数，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读结构承重实验要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查实验任务书", "梳理变量", "忽略材料差异", "检查控制变量"], ["方案实践", "记录加载结果", "绘制载荷曲线", "跳过失效点", "复核原始读数"], ["验证修订", "复核原始读数", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交结构承重实验", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}, {"id": "18", "major": "启迪书院 · 通用", "title": "跨学科小组项目", "user": "启迪书院 · 通用学生", "goal": "完成跨学科小组项目", "context": "小组评审前，用电脑结合课程要求准备汇报", "prompt": "跨学科小组项目 · 哪一步最需要你判断？", "done": "对照修改记录，能解释关键取舍并交付成果。", "steps": [["明确任务", "阅读跨学科小组项目要求", "拆解交付项", "遗漏限制条件", "对照评分标准"], ["整理材料", "检查课程要求", "拆分组员任务", "漏掉共同交付项", "核对评分表"], ["方案实践", "整合各组方案", "标出冲突", "覆盖不同版本", "对照修改记录"], ["验证修订", "对照修改记录", "定位异常和改动", "建议覆盖原始证据", "保留前后版本并复查"], ["汇报交付", "提交跨学科小组项目", "检查引用和附件", "误传旧版本", "打开提交件核对"]]}], "practice": [{"id": "P01", "name": "座位号查找", "definition": "从一张活动入场券上找到本人座位号需要的时间。", "example": "从拿到入场券到指出自己的排号和座号，一共过了多久？"}, {"id": "P02", "name": "书签图案偏好", "definition": "读者对某张实体书签上印刷图案的喜爱程度。", "example": "在书店看到这张书签时，读者觉得它的图案怎么样？"}, {"id": "P03", "name": "借用物品归还比例", "definition": "在约定时间内归还的物品数量，占当次借出总数的比例。", "example": "活动中借出 10 支笔，结束时收回 8 支，按时归还比例为 80%。"}]}
+const $=s=>document.querySelector(s), main=$('main'), storage='lab1219-v1', esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"), now=()=>new Date().toISOString()
+const names=['个人观察','练习','第一轮','第二轮','任务地图','讨论记录'], ans=[['1','重要'],['0','不重要'],['NA','无法判断']], byId=Object.fromEntries(cards.map(m=>[m.id,m]))
+function freshState(){let group={};for(let m of cards)(group[m.group]??=[]).push(m.id);for(let l of Object.values(group))for(let j=l.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[l[j],l[k]]=[l[k],l[j]]}return {a:{},train:{},keep:[],pos:[],notes:{},times:{},at:0,scene:0,order:Object.values(group).flat(),started:now(),visits:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(storage))}catch{}if(!S||!Array.isArray(S.order)||S.order.length!==118)S=freshState()
+let active=null,query='',filter='all',timer;function save(){try{localStorage.setItem(storage,JSON.stringify(S));$('#status').textContent='草稿已保存'}catch{$('#status').textContent='请及时导出，本次未自动保存'}}
+function msg(t){clearTimeout(timer);$('#msg').textContent=t;timer=setTimeout(()=>$('#msg').textContent='',3000)}
+function fresh(){S=freshState();$('dialog').close();go(0)}
+function profileFields(){
+ const fields=[['code','参与者编号','例如 A-a1'],['college','学院','例如 设计创意学院'],['major','专业','例如 交互设计']]
+ const inputs=fields.map(([k,t,h])=>'<label>'+t+'<span class="must">（必填）</span><input required data-k="'+k+'" placeholder="'+h+'" value="'+esc(S.notes[k])+'"></label>').join('')
+ const groups=[['本科',6],['硕士',4],['博士',6]]
+ const options=groups.map(([level,n])=>{
+  const years=Array.from('一二三四五六'.slice(0,n),year=>level+year+'年级')
+  years.push(level+'延长学制')
+  return '<optgroup label="'+level+'">'+years.map(y=>'<option '+(S.notes.grade===y?'selected':'')+'>'+y+'</option>').join('')+'</optgroup>'
+ }).join('')
+ return inputs+'<label>年级<select data-k="grade"><option value="">请选择年级（选填）</option>'+options+'</select></label>'
+}
+function observationIssue(){
+ if(!/^[AB]-[A-F][1-5]$/i.test((S.notes.code||'').trim()))return '请填写签到编号，例如 A-a1'
+ if(!S.notes.college?.trim())return '请填写学院'
+ if(!S.notes.major?.trim())return '请填写专业'
+ if([1,2,3,4,5].filter(i=>S.notes['q'+i]?.trim()).length<3)return '请至少回答 3 题'
+ return ''
+}
+function incompletePractice(){return practice.some(c=>!S.train[c.id])}
+function reconcile(){
+ initPath()
+ for(const r of [2,3]){
+  const first=sequence.findIndex(k=>cards.some(m=>m.phases.includes(k)&&(r===2?!S.a[m.id]:S.a[m.id]==='1'&&!S.picks[k].includes(m.id)&&!S.skip[k][m.id])))
+  const valid=r===2?Object.values(S.a).includes('1'):S.keep.length>0
+  S.done[r]=Math.min(S.done[r],first<0?4:first,valid?4:3)
+  S.cursor[r]=Math.min(S.cursor[r],S.done[r],3)
+ }
+ if(S.done[2]<4)S.done[3]=S.cursor[3]=0
+}
+function limit(){
+ if(observationIssue()||!S.observed)return 0
+ if(incompletePractice()||!S.practiced)return 1
+ if(S.done[2]<4)return 2
+ if(S.done[3]<4)return 3
+ if(mapIssue()||!S.mapConfirmed)return 4
+ return 5
+}
+function nextPage(i){
+ if(i===1){if(observationIssue())return msg(observationIssue());S.observed=true}
+ if(i===2){if(incompletePractice())return msg('请完成三张练习卡');S.practiced=true}
+ if(i===5){if(limit()<4)return msg('请先完成两轮选卡');if(!checkMap())return;S.mapConfirmed=true}
+ go(i)
+}
+function backStep(){
+ if(!S.at)return
+ if((S.at===2||S.at===3)&&S.cursor[S.at]>0)return switchStep(S.cursor[S.at]-1)
+ if(S.at===3||S.at===4)S.cursor[S.at-1]=3
+ go(S.at-1)
+}
+function forwardStep(btn){
+ if(S.at===5)return submitAll(btn)
+ if(S.at===2||S.at===3)return advance()
+ nextPage(S.at+1)
+}
+function dock(){
+ const round=S.at===2||S.at===3
+ let info=names[S.at]
+ const next=$('#forwardStep')
+ $('#backStep').disabled=S.at===0
+ next.disabled=false;next.setAttribute('aria-disabled','false')
+ next.textContent=S.at===5?'提交':S.at===4?'下一步 · 确认':'下一步'
+ if(round){
+  const left=members(stage).filter(m=>!judged(m)).length
+  info+=' · '+stage+' '+stages[stage]+' · '+(left?'剩余 '+left+' 张':'已完成')
+  next.setAttribute('aria-disabled',String(left>0))
+ }else if(S.at===4)info+=' · 待放置 '+S.keep.filter(pending).length+' 张'
+ if(S.at===5&&location.protocol==='file:'){
+  info='离线填写 · 请从顶部下载答卷交给主持人'
+  next.disabled=true
+ }
+ $('#stepInfo').textContent=info
+ if(S.at===3){
+ const secs=Math.max(0,minutes[stage]*60-(S.elapsed[stage]||0))
+ $('#stepInfo').innerHTML=stage+' · 保留 '+S.picks[stage].length+'/'+cap[stage]+' · 待判 '+members(stage).filter(m=>!judged(m)).length+' · <b id="timeLeft">'+(secs?Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'):'时间到，请确认')+'</b>'
+ }
+}
+function nav(){
+ dock()
+ const max=limit()
+ $('#downloadAnswer').hidden=S.at!==5;$('#downloadAnswer').disabled=max<5
+ let count=Object.keys(S.a).length;$('nav').innerHTML=names.map((n,i)=>'<button '+(i>max?'disabled ':'')+'onclick="go('+i+')" class="'+(i===S.at?'on':'')+'">'+(i+1)+'  '+n+'</button>').join('')+'<span>已判断 '+count+' / 118　保留 '+S.keep.length+' 张（去重）</span>'}
+function note(k,placeholder='',multi=false){let a=' data-k="'+k+'" aria-label="'+esc(placeholder||k)+'" placeholder="'+esc(placeholder)+'"';return multi?'<textarea rows="2" '+a+'>'+esc(S.notes[k])+'</textarea>':'<input '+a+' value="'+esc(S.notes[k])+'">'}
+function label(k,t,m=false,h=''){return '<label>'+t+note(k,h||t,m)+'</label>'}
+function act(){return ''}
+main.addEventListener('input',e=>{if(e.target.dataset.k){S.notes[e.target.dataset.k]=e.target.value;if(S.at===0)S.observed=false;if(S.at===4)S.mapConfirmed=false;save();nav()}})
+const stages={A:'意图表达',B:'执行监督',C:'过程干预',D:'结果验收',all:'全部去重'}
+const sequence=['A','B','C','D']
+const cap={A:25,B:30,C:35,D:50},minutes={A:3,B:4,C:5,D:8}
+function clockTick(){
+ if(S.at!==3)return
+ if(S.elapsed[stage]===undefined)S.elapsed[stage]=0
+ if(S.done[3]<=sequence.indexOf(stage)&&!document.hidden)S.elapsed[stage]++
+ const remaining=Math.max(0,60*minutes[stage]-S.elapsed[stage])
+ const timerBox=$('#timeLeft')
+ if(timerBox)timerBox.textContent=remaining?Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0'):'时间到，请确认'
+ if(S.elapsed[stage]%5===0)save()
+}
+function initPath(){
+ S.done??={2:0,3:0}
+ S.cursor??={2:0,3:0}
+ if(!S.picks){
+  S.picks={A:[],B:[],C:[],D:[]}
+  for(const id of S.keep)for(const k of byId[id].phases)S.picks[k].push(id)
+  S.skip={A:{},B:{},C:{},D:{}}
+  S.done[3]=S.cursor[3]=0
+ }
+ S.elapsed??={}
+
+}
+initPath()
+let stage=sequence[S.cursor[S.at]||0]
+function members(k){return cards.filter(m=>m.phases.includes(k)&&(S.at===2||S.a[m.id]==='1'))}
+function judged(m){return S.at===2?!!S.a[m.id]:S.picks[stage].includes(m.id)||!!S.skip[stage][m.id]}
+// 只控制按钮高亮，不写入答卷。筛选具体答案时可核对已保存的选择。
+let visibleVotes=null
+function switchStep(n){
+ if(n<0||n>3||n>S.done[S.at]||n>sequence.indexOf(stage)+1)return
+ S.cursor[S.at]=n
+ go(S.at)
+}
+function showMissing(){
+ const pendingCards=members(stage).filter(m=>!judged(m))
+ query='';filter='empty'
+ $('#query').value=''
+ $('#decisionFilter').value=filter
+ bank()
+ const first=$('#'+pendingCards[0].id)
+ first.scrollIntoView({block:'center',behavior:'instant'})
+ void first.offsetWidth
+ for(const m of pendingCards)$('#'+m.id).classList.add('attention')
+ msg('还需判断 '+pendingCards.length+' 张，已筛出全部未判断卡片')
+}
+function advance(){
+ const n=sequence.indexOf(stage)
+ if(members(stage).some(m=>!judged(m)))return showMissing()
+ if(n===3&&S.at===2&&!Object.values(S.a).includes('1'))return msg('请先选出至少一张重要的卡')
+ if(n===3&&S.at===3&&!S.keep.length)return msg('请至少保留一张卡')
+ S.done[S.at]=Math.max(S.done[S.at],n+1)
+ save()
+ if(n<3)switchStep(n+1)
+ else go(S.at+1)
+}
+function skipRest(){
+ const rest=members(stage).filter(m=>!judged(m))
+ if(!confirm('将本环节全部 '+rest.length+' 张待选卡标为不保留？包括搜索隐藏的卡片。'))return
+ rest.forEach(m=>{visibleVotes?.add(m.id);S.skip[stage][m.id]=true})
+ save();bank()
+}
+function pathUI(){
+ const n=sequence.indexOf(stage),count=members(stage).length
+ const left=members(stage).filter(m=>!judged(m)).length
+ $('#stages').innerHTML=sequence.map((k,i)=>{
+ const locked=i>S.done[S.at]||i>n+1
+ const state=i===n?'当前环节':locked?'待解锁':i<S.done[S.at]?'已完成':'可进入'
+ return '<button class="step" '+(locked?'disabled':'')+' aria-current="'+(i===n?'step':'false')+'" onclick="switchStep('+i+')"><b>'+k+'　'+stages[k]+'</b><span>'+state+' · '+members(k).filter(judged).length+' / '+members(k).length+(S.at===3?'<br>'+minutes[k]+' 分钟 · 保留 '+S.picks[k].length+' / '+cap[k]:'')+'</span></button>'
+ }).join('')
+ dock()
+ $('#topPath').innerHTML=S.at===3&&left?'<button onclick="skipRest()">其余全部不保留</button>':''
+}
+function mapIssue(){
+ if(S.pos.some(p=>p.s!==S.scene))return '草稿含多张地图，请切换专业并确认清空后重新贴卡。'
+ if(sequence.some(k=>S.picks[k].length>cap[k]))return '请检查各环节保留数量'
+
+ if(!S.keep.length)return '请先回到第二轮，至少保留一张指标卡。'
+ const left=S.keep.filter(pending)
+ if(left.length)return '还有 '+left.length+' 张卡未放入流程。请将 '+left.join('、')+' 放入实际步骤，仅贴在延伸观察区的卡也需补贴。'
+ for(const p of S.pos){
+  if(p.s!==maps.length)continue
+  if(!S.notes.own_major?.trim()||!S.notes.own_task?.trim())return '请在自定义地图填写学科和典型作业。'
+  if(p.t<5&&!S.notes['st'+p.t+'_0']?.trim())return '请填写自定义地图第 '+(p.t+1)+' 步的名称。'
+ }
+ return ''
+}
+function checkMap(){
+ const issue=mapIssue()
+ if(!issue)return true
+ if(S.at!==4)go(4)
+ if(issue.includes('自定义')){S.scene=maps.length;save();board()}
+ const hint=$('#mapError')
+ hint.textContent=issue
+ hint.focus()
+ hint.scrollIntoView({block:'center'})
+ $('.palette').scrollTop=0
+ return false
+}
+function go(i){reconcile()
+ if(i>limit())return msg('请先完成「'+names[limit()]+'」并确认下一步')
+ 
+ if(i>=3&&S.done[2]<4){msg('请按顺序完成第一轮四个环节');i=2}
+ if(i>=4&&S.done[3]<4){msg('请按顺序完成第二轮四个环节');i=3}
+ if(i===5&&!checkMap())return
+ const nextStage=sequence[S.cursor[i]||0]
+ if(i!==S.at)visibleVotes=null
+ else if(nextStage!==stage)visibleVotes=new Set()
+ stage=nextStage;S.at=i;S.visits.push([i,now()]);active=null;query='';filter='all';save();nav();render();window.scrollTo(0,0)}
+function card(m,mode){let id=m.id,show=!mode||!visibleVotes||visibleVotes.has(id)||filter!=='all',chosen=show&&mode===2?S.picks[stage].includes(id):false,va=show?(mode===0?S.train:S.a)[id]:undefined
+return '<article id="'+id+'" class="'+(chosen?'sel':'')+'"><span class="id">'+id+'</span>'+(mode?'<span class="stageLabel">'+m.phases.map(k=>stages[k]).join(' · ')+(m.scope?.includes('延伸')?' · 延伸观察':'')+'</span>':'')+'<h3>'+esc(m.name)+'</h3><p>'+esc(m.definition)+'</p><small>示例　'+esc(m.example)+'</small><div class="actions">'+(mode===2?['保留','不保留'].map((label,i)=>'<button class="'+((show&&(i?S.skip[stage][id]:chosen))?'chosen':'')+'" onclick="keep(&quot;'+id+'&quot;,'+(i===0)+')">'+label+'</button>').join(''):ans.map(([v,l])=>'<button class="'+(v===va?'chosen':'')+'" onclick="vote(\''+id+'\',\''+v+'\','+mode+')">'+l+'</button>').join(''))+'</div></article>'}
+function vote(id,v,m){let db=m?S.a:S.train;if(m&&v!=='1'&&S.keep.includes(id)){if(!confirm('修改后将同时移除第二轮选择和已贴的该卡，是否继续？'))return;deselect(id)}if(m&&db[id]!==v){S.done[2]=Math.min(S.done[2],sequence.indexOf(stage));S.done[3]=S.cursor[3]=0;S.mapConfirmed=false;
+ if((db[id]==='1')!==(v==='1')){S.done[3]=0;S.cursor[3]=0;for(const k of sequence)delete S.skip[k][id]}
+ if(v!=='1'&&!Object.entries(S.a).some(([k,x])=>k!==id&&x==='1'))S.done[2]=Math.min(3,S.done[2])
+ }if(m)visibleVotes?.add(id);db[id]=v;if(m)S.times[id]=now();save();nav();if(m&&filter!=='all')bank();else $('#'+id).outerHTML=card(m?byId[id]:practice.find(c=>c.id===id),m);progress()}
+function deselect(id){for(const k of sequence)S.picks[k]=S.picks[k].filter(x=>x!==id);S.keep=S.keep.filter(k=>k!==id);S.pos=S.pos.filter(p=>p.id!==id)}
+function keep(id,want){
+ const selected=S.picks[stage]
+ if(S.a[id]!=='1'||!byId[id].phases.includes(stage))return
+ if(want&&selected.includes(id)){visibleVotes?.add(id);bank();return}
+ if(want&&selected.length>=cap[stage])return msg('本段最多保留 '+cap[stage]+' 张，请先取消一张。')
+ if(!want&&selected.includes(id)&&!sequence.some(k=>k!==stage&&S.picks[k].includes(id))&&S.pos.some(p=>p.id===id)&&!confirm('该卡将从地图移除，继续吗？'))return
+ visibleVotes?.add(id)
+ if(want)selected.push(id)
+ else S.picks[stage]=selected.filter(x=>x!==id)
+ S.skip[stage][id]=!want
+ S.keep=[...new Set(sequence.flatMap(k=>S.picks[k]))]
+ S.pos=S.pos.filter(p=>S.keep.includes(p.id))
+ S.done[3]=Math.min(S.done[3],sequence.indexOf(stage))
+ S.mapConfirmed=false
+ save();nav();if(filter!=='all')bank();else $('#'+id).outerHTML=card(byId[id],2);progress()
+}
+function progress(){if(S.at===2||S.at===3)pathUI();let n=S.at===2?Object.keys(S.a).length:S.picks[stage].length,max=S.at===2?118:cap[stage];if($('#bar')){$('#bar').style.width=n/max*100+'%';$('#picks').textContent=(S.at===2?'尚未判断 '+(118-n)+' 张':'保留 '+n+' / '+max+' 张')}}
+function bank(){
+ const base=cards.filter(m=>S.at===2||S.a[m.id]==='1')
+ const group=k=>base.filter(m=>k==='all'||m.phases.includes(k))
+ let all=group(stage).filter(m=>S.at===3?(filter==='all'||(S.picks[stage].includes(m.id)?'keep':S.skip[stage][m.id]?'skip':'empty')===filter):filter==='all'||(S.a[m.id]??'empty')===filter).filter(m=>[m.id,m.name,m.definition,m.example].join(' ').toLowerCase().includes(query.toLowerCase()));$('#grid').innerHTML=all.map(m=>card(m,S.at-1)).join('')||'<p>'+(S.at===3&&!query&&filter==='all'?'此环节暂无候选卡，请确认后继续。':'当前条件下没有卡片。')+'</p>';progress()}
+function render(){
+if(S.at===0)main.innerHTML='<div class="sheet"><div class="kick">01　 /　 个人观察</div><h1>上次用 Agent，你的体验怎么样？</h1><p>回想最近一次你和 Agent（智能体）一起完成任务的经历。用自己的话说说你做了什么、哪里卡住了、哪一步最顺手。</p><div class="inputs profile">'+profileFields()+'</div><div class="call">请填写参与者编号、学院、专业，并至少回答 3 题后再进入练习。建议优先回答前 3 题。请勿填写姓名或联系方式。</div>'+[
+ ['上次你用 Agent 完成了什么任务？','你想得到什么结果？'],
+ ['哪一步让你卡住了？','当时遇到了什么困难？如果一路顺利，可以写“没有卡住”。'],
+ ['和 Agent 协作时，哪一步体验最好？','说说当时发生了什么，为什么让你觉得好用。'],
+ ['最后的结果符合你的预期吗？（选填）','哪些部分能直接用，哪些还需要你修改？'],
+ ['下次再用，你最希望 Agent 改进什么？（选填）','可以说一个具体的改进建议。']
+].map(([title,hint],i)=>label('q'+(i+1),(i+1)+'．'+title,true,hint)).join('')+'<br>'+act('进入练习',1)+'</div>'
+else if(S.at===1)main.innerHTML='<div class="kick">02　 /　 操作练习</div><h1>先试三张练习卡</h1><p>下面的指标中，哪些与你评价这次读书会的体验有关，而且很重要？有些指标可能与体验无关，请自行判断。本次练习不计入正式结果。</p><div class="grid practice">'+practice.map(m=>card(m,0)).join('')+'</div><div class="call">相关且重要，选“重要”。无关或不重要，选“不重要”。看不懂或暂时拿不准，选“无法判断”。</div>'+act('开始第一轮',2)
+else if(S.at===2||S.at===3){let a=S.at===2;main.innerHTML='<div class="flex apart"><h1>'+(a?'这张卡能帮你判断体验吗？':'最希望保留哪些指标？')+'</h1></div><p>'+'假设你是 Agent 的设计者。在“'+stages[stage]+'”环节，'+(a?'哪些指标对判断你设计的 Agent 是否好用很重要？请逐张判断，数量不限。':'从第一轮标为“重要”的指标中，你会保留哪些来判断 Agent 是否好用？不必选满，倒计时结束后仍可作答。')+'</p><div id="stages" aria-label="协作环节"></div><div id="topPath"></div><small>切换环节后，按钮会取消高亮，已保存的答案仍计入进度。'+(a?'同编号卡片共用一个答案，重新选择会更新原答案。':'各环节独立计数，任务地图按编号去重。')+'</small><div class="toolbar"><input type="search"  placeholder="按卡号、名称或文字检索" id="query" oninput="query=this.value;bank()">'+(a?'<select id="decisionFilter" aria-label="判断状态" onchange="filter=this.value;bank()"><option value="all">全部卡片</option><option value="empty">仅未判断</option><option value="1">重要</option><option value="0">不重要</option><option value="NA">无法判断</option></select>':'<select id="decisionFilter" aria-label="保留状态" onchange="filter=this.value;bank()"><option value="all">全部候选卡</option><option value="empty">仅未判断</option><option value="keep">已保留</option><option value="skip">不保留</option></select>')+'<div class="meter"><i id="bar"></i></div><span id="picks"></span></div><div class="grid" id="grid"></div>';bank()}
+else if(S.at===4)board()
+else {let u=S.keep.filter(pending);main.innerHTML='<div class="sheet"><div class="kick">06　 /　 讨论记录</div><h1>同一张卡，理由一样吗？</h1><p>先保留个人判断，再记录分歧和遗漏。'+(location.protocol==='file:'?'请点击页面右上方的“下载答卷”，将文件交给主持人。':'点击底部“提交”发送答卷。需要个人备份时，可在右上方下载。')+'</p><div class="call">第一轮已判断 '+Object.keys(S.a).length+' / 118　·　第二轮保留 '+S.keep.length+' 张　·　共贴 '+S.pos.length+' 次。'+(u.length?'<br>待放入流程　'+u.join('、'):'')+'</div>'+label('pair','容易混淆的卡号与区别',true,'填写两个卡号和理由，也可填“没有”')+label('group','小组内有哪些不同意见？',true,'写下卡号、步骤与理由')+label('extra','还有哪些问题没有被覆盖？',true,'选填')+'<h3 style="margin-top:26px">全部贴卡记录</h3><div class="notes">'+S.pos.map(p=>'<div>'+esc(mapTitle(p.s))+'　 /　'+esc(stepName(p.s,p.t))+'　·　<strong>'+p.id+' '+esc(byId[p.id].name)+'</strong><br>'+esc(p.why)+'</div>').join('')+'</div><p>参与者编号（必填）</p>'+note('code','签到编号')+'<p id="feedback" role="status"></p></div>'}}
+const mapTitle=s=>s===maps.length?'自定义 · '+(S.notes.own_major||'自选学科')+' · '+(S.notes.own_task||'我的作业'):maps[s].id+' '+maps[s].major+' · '+maps[s].title
+const stepName=(s,t)=>t===5?'延伸观察':(t+1)+' '+(s===maps.length?S.notes['st'+t+'_0']||'我的步骤':maps[s].steps[t][0])
+function area(t){return '<div class="drop" data-drop="'+t+'">'+S.pos.map((p,k)=>p.s===S.scene&&p.t===t?'<div class="placed"><button title="从本步取下" onclick="removeAt('+k+')">×</button><b>'+p.id+'</b>'+esc(byId[p.id].name)+'<textarea rows="2" placeholder="写下选它的理由" oninput="S.pos['+k+'].why=this.value;save()">'+esc(p.why)+'</textarea></div>':'').join('')+'<button class="add" onclick="place(active,'+t+')">＋ 贴在这里</button></div>'}
+function removeAt(k){S.mapConfirmed=false;nav();S.pos.splice(k,1);save();board()}
+function closeMenu(){
+ const menu=$('#stepMenu')
+ if(menu?.remove)menu.remove()
+ document.querySelectorAll('.piece[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))
+}
+function showSteps(btn){
+ const open=btn.getAttribute('aria-expanded')==='true'
+ closeMenu()
+ if(open)return
+ active=btn.dataset.id
+ document.querySelectorAll('.piece').forEach(b=>b.classList.toggle('sel',b===btn))
+ btn.setAttribute('aria-expanded','true')
+ const menu=document.createElement('div')
+ menu.id='stepMenu'
+ menu.innerHTML='<strong>选择贴卡步骤 · '+active+'</strong>'
+ for(let t=0;t<=5;t++){
+  const option=document.createElement('button')
+  option.disabled=S.pos.some(p=>p.s===S.scene&&p.t===t&&p.id===active)
+  option.textContent=stepName(S.scene,t)+(option.disabled?'　已贴':'')
+  option.onclick=()=>place(btn.dataset.id,t)
+  menu.append(option)
+ }
+ main.append(menu)
+ const rect=btn.getBoundingClientRect()
+ const top=$('nav').getBoundingClientRect().bottom+5
+ const end=$('#dock').getBoundingClientRect().top-6
+ menu.style.maxHeight=Math.max(100,end-top)+'px'
+ const below=rect.bottom+4+menu.offsetHeight<=end
+ const above=rect.top-menu.offsetHeight-4>=top
+ const beside=!below&&!above&&rect.right+menu.offsetWidth+8<innerWidth
+ menu.style.left=Math.max(5,Math.min(innerWidth-menu.offsetWidth-6,beside?rect.right+6:rect.left))+'px'
+ menu.style.top=Math.max(top,Math.min(end-menu.offsetHeight,below?rect.bottom+4:above?rect.top-menu.offsetHeight-4:rect.top))+'px'
+ menu.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+}
+function landCard(id,t,origin){
+ const slot=$('[data-drop="'+t+'"] .placed:last-of-type')
+ if(!slot?.getBoundingClientRect)return
+ slot.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})
+ const target=slot.getBoundingClientRect()
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ const pulse=()=>slot.animate([{boxShadow:'0 0 0 4px #3b66ff',background:'#dce9ff'},{boxShadow:'0 0 0 0 transparent'}],{duration:800})
+ if(!origin||reduced){pulse();return}
+ const ghost=document.createElement('div')
+ ghost.className='flying'
+ ghost.textContent=id+' '+byId[id].name
+ Object.assign(ghost.style,{left:origin.left+'px',top:origin.top+'px',width:origin.width+'px'})
+ document.body.append(ghost)
+ const dx=target.left-origin.left,dy=target.top-origin.top
+ const scale=target.width/origin.width
+ const flight=ghost.animate([{transform:'translate(0,0)'},{transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) rotate(-4deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'}],{duration:510,easing:'cubic-bezier(.22,.7,.32,1)'})
+ flight.onfinish=()=>{ghost.remove();pulse()}
+}
+function place(id,t){const origin=$('.piece[data-id="'+id+'"]')?.getBoundingClientRect?.();closeMenu();if(!id||!S.keep.includes(id))return msg('先选取左侧保留的卡，再点贴卡。');if(S.pos.some(p=>p.id===id&&p.s===S.scene&&p.t===t))return msg('这一步已经有该卡。');S.mapConfirmed=false;nav();S.pos.push({s:S.scene,t,id,why:'',time:now()});save();active=null;board();landCard(id,t,origin);msg(id+' 已放入 '+stepName(S.scene,t))}
+function changeScene(select){
+ const target=Number(select.value)
+ if(target===S.scene)return
+ if(S.pos.length&&!confirm('切换至「'+mapTitle(target)+'」将清空当前地图的 '+S.pos.length+' 处贴卡及对应理由。两轮选卡结果会保留。确认清空并切换吗？')){
+  select.value=String(S.scene)
+  return
+ }
+ S.pos=[]
+ S.scene=target
+ S.mapConfirmed=false
+ active=null
+ save();nav();board()
+}
+function board(){dock();let s=S.scene,m=maps[s],own=s===maps.length,skin=[['#254add','#e7edff'],['#6543bc','#ebe5fc'],['#00745e','#d9f4e7'],['#ac4025','#ffe8da'],['#165671','#dbf1f4']][s<4||own?0:s===4?1:s===5?2:s<8?3:4];main.style.setProperty('--ac',skin[0]);main.style.setProperty('--mist',skin[1]);let old=$('.scroll')?.scrollLeft||0,py=$('.palette')?.scrollTop||0
+let ctx=own?['学科','使用者和经验','典型作业','作业目标','使用情境','完成标准'].map((l,j)=>'<div>'+label('own_'+['major','who','task','goal','context','done'][j],l)+'</div>').join(''):['使用者','作业目标','使用情境'].map((t,j)=>'<div><strong>'+t+'</strong>'+esc(m[['user','goal','context'][j]])+'</div>').join('')
+let rows=['步骤','学生行动','Agent 介入','可能出错','如何核对','贴卡区'].map((l,r)=>'<div class="row">'+l+'</div>'+[0,1,2,3,4].map(t=>r===5?area(t):'<div class="r'+r+'">'+(r===0?'0'+(t+1)+'  ':'')+(own?note('st'+t+'_'+r,l,r!==0):esc(m.steps[t][r]))+'</div>').join(''))
+let head=rows.shift(),mx=rows.join('')
+main.innerHTML='<div class="flex apart"><h2>将卡片放进作业流程</h2><select id="scene" onchange="changeScene(this)">'+[...maps,{}].map((_,k)=>'<option value="'+k+'" '+(k===s?'selected':'')+'>'+esc(mapTitle(k))+'</option>').join('')+'</select><div class="flex"><button onclick="print()">打印当前页</button>'+act('确认提交',5)+'</div></div><div class="mapError" id="mapError" tabindex="-1" role="alert"></div><p>拖动左侧卡片到贴卡区，或单击卡片选择步骤。红色卡尚未放入流程。每张至少贴入一个步骤，延伸观察单独记录。最后一张可填写自己的学科。</p><div class="board"><aside class="palette"><strong>我的保留卡　'+S.keep.length+' 张　待放 '+S.keep.filter(pending).length+'</strong>'+(S.keep.length?'':'<p>请从第二轮保留卡片。</p><button onclick="go(3)">回到第二轮</button>')+ordered().map(id=>'<button draggable="true" aria-expanded="false" class="piece '+(pending(id)?'missing ':'')+(active===id?'sel':'')+'" data-id="'+id+'" title="'+esc(byId[id].definition)+'"><i>'+(pending(id)?'未放置':'已贴 '+S.pos.filter(p=>p.id===id).length)+'</i><span>'+id+'</span>'+esc(byId[id].name)+'</button>').join('')+'<div id="explain"></div></aside><section class="pane"><h2>'+(own?'我的学科，我的作业':esc(m.prompt))+'</h2><div class="context">'+ctx+'</div><div class="flowStrip"><div class="matrix">'+head+'</div></div><div class="scroll"><div class="matrix">'+mx+'</div></div><div class="toolbar"><strong>延伸观察</strong> 哪些卡需要跨任务或跨时间观察？</div>'+area(5)+(own?'':'<div class="call">完成标准　'+esc(m.done)+'</div>')+'</section></div>'
+const strip=$('.flowStrip'),body=$('.scroll')
+function syncWidth(from,to){if(Math.abs(to.scrollLeft-from.scrollLeft)>.5)to.scrollLeft=from.scrollLeft}
+strip.onscroll=()=>syncWidth(strip,body)
+body.onscroll=()=>syncWidth(body,strip)
+strip.scrollLeft=body.scrollLeft=old
+$('.palette').scrollTop=py
+main.style.setProperty('--navH',$('nav').offsetHeight+'px')
+document.querySelectorAll('.piece').forEach(el=>{
+ el.ondragstart=e=>{closeMenu();e.dataTransfer.setData('text/plain',el.dataset.id);e.dataTransfer.effectAllowed='copy'}
+ el.onclick=()=>showSteps(el)
+})
+document.querySelectorAll('.drop').forEach(el=>{el.ondragover=e=>{e.preventDefault();el.classList.add('active')};el.ondragleave=()=>el.classList.remove('active');el.ondrop=e=>{e.preventDefault();el.classList.remove('active');place(e.dataTransfer.getData('text/plain'),+el.dataset.drop)}})}
+function pending(id){return !S.pos.some(p=>p.s===S.scene&&p.id===id&&p.t<5)}
+function ordered(){return [...S.keep].sort((a,b)=>Number(pending(b))-Number(pending(a)))}
+function answerData(){
+ return {code:(S.notes.code||'').trim().toUpperCase(),notes:S.notes,a:S.a,picks:S.picks,keep:S.keep,pos:S.pos,scene:S.scene,task:mapTitle(S.scene),elapsed:S.elapsed}
+}
+function exportAnswer(){
+ reconcile()
+ if(limit()<5)return go(limit())
+ const record=answerData()
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}))
+ link.download=record.code+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ msg('答卷已导出，请查看下载文件')
+}
+async function submitAll(btn){reconcile();if(limit()<5)return go(limit());
+ if(!checkMap())return
+ const report=t=>{$('#feedback').textContent=t;$('#stepInfo').textContent=t}
+ const code=(S.notes.code||'').trim().toUpperCase()
+ if(!/^[AB]-[A-F][1-5]$/.test(code))return report('请填写签到编号，例如 A-a1')
+ if(!S.keep.length)return report('请先在第二轮保留至少一张卡')
+ if(S.keep.some(pending))return report('请回到地图放置红色卡片，延伸观察不计入流程')
+ if(S.pos.some(p=>p.s===maps.length&&(!S.notes.own_major?.trim()||!S.notes.own_task?.trim()||(p.t<5&&!S.notes['st'+p.t+'_0']?.trim()))))return report('请补全自定义专业、作业和已贴卡的步骤名')
+ if(location.protocol==='file:')return report('请从顶部下载答卷交给主持人')
+ if(!confirm('确认提交 '+code+' 的 '+S.keep.length+' 张卡？每个编号仅提交一次。'))return
+ btn.disabled=true;report('正在提交…')
+ try{
+ const res=await rpc('ax_submit',{answer:answerData()})
+ if(!res.ok)throw Error(res.status===409?'该编号已提交，请与主持人核对。':'提交失败，请检查选卡和网络后重试。')
+ const result=await res.json()
+ alert(code+' 提交成功，已收到 '+result.count+' 张卡。')
+ $('#status').textContent=code+' 已提交'
+ btn.textContent='已提交';report('提交成功 · '+code)
+ }catch(e){btn.disabled=false;report(e.message)}
+}
+reconcile()
+S.at=Math.min(S.at,limit())
+stage=sequence[S.cursor[S.at]||0]
+nav();render()
+if(location.protocol==='file:')$('footer').textContent='离线模式 · 最后一步请点击顶部“下载答卷”，将文件交给主持人'
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>main.style.setProperty('--navH',$('nav').offsetHeight+'px')).observe($('nav'))
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#stepMenu,.piece'))closeMenu()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('.piece[data-id="'+active+'"]')?.focus()}})
+document.addEventListener('scroll',e=>{if(e.target.id!=='stepMenu'&&$('#stepMenu'))closeMenu()},true)
+setInterval(clockTick,1000)
+</script></body></html>
