@@ -73,10 +73,18 @@ function chart(key,height,option){
  const el=$('#'+key)
  el.style.height=height+'px'
  const view=charts[key]??=echarts.init(el,null,{renderer:'canvas'})
+ const bar=key==='compare'||key==='ranking'
+ const hideTip=()=>view.dispatchAction({type:'hideTip'})
+ if(bar){
+  hideTip()
+  el.onpointerleave=el.onpointercancel=hideTip
+  Object.assign(option.tooltip,{renderMode:'html',triggerOn:'mousemove',enterable:false,hideDelay:0,transitionDuration:0,alwaysShowContent:false})
+ }
  view.resize()
  view.setOption({animationDuration:420,animationDurationUpdate:300,textStyle:{fontFamily:'system-ui',fontSize:14},...option},true)
  view.off('click')
  view.on('click',p=>{
+  if(bar)hideTip()
   if(p.data?.metric)pick(p.data.metric)
   if(p.data?.person){$('#person').value=p.data.person;render(true)}
   if(p.data?.phase){$('#phase').value=p.data.phase;render(true)}
@@ -100,13 +108,13 @@ function drawDashboard(list){
  $('#count').innerHTML=stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
  const tip={renderMode:'richText',confine:true}
  const compare=Object.keys(phases).map((k,i)=>({phase:k,value:scoped.reduce((n,r)=>n+r.byPhase[k].length,0),itemStyle:{color:colors[i],opacity:!phase||phase===k?1:.38,borderRadius:[6,6,0,0]}}))
- chart('compare',280,{grid:{top:34,left:42,right:15,bottom:45},tooltip:{...tip,formatter:p=>p.name+' · '+p.value+' 人次'},xAxis:{type:'category',data:Object.values(phases),axisLabel:{interval:0,fontSize:13}},yAxis:{type:'value',minInterval:1},series:[{type:'bar',barMaxWidth:68,label:{show:true,position:'top'},data:compare}]})
+ chart('compare',280,{grid:{top:34,left:42,right:15,bottom:45},tooltip:{...tip,formatter:p=>esc(p.name)+' · '+p.value+' 人次'},xAxis:{type:'category',data:Object.values(phases),axisLabel:{interval:0,fontSize:13}},yAxis:{type:'value',minInterval:1},series:[{type:'bar',barMaxWidth:68,label:{show:true,position:'top'},data:compare}]})
  $('#empty').hidden=!!used.length
  $('#visuals').hidden=!used.length
  if(!used.length)return
  const rank=used.slice(0,+$('#range').value)
  const accent=colors[Math.max(0,Object.keys(phases).indexOf(phase))]
- chart('ranking',Math.max(250,rank.length*39+45),{grid:{top:12,bottom:30,left:221,right:112},tooltip:{...tip,formatter:p=>p.name+'  '+p.value+' 人'},xAxis:{type:'value',minInterval:1,max:Math.max(1,rank[0].n)},yAxis:{type:'category',inverse:true,data:rank.map(c=>c.id+' '+c.name),axisLabel:{width:210,overflow:'truncate',fontSize:13,interval:0}},series:[{type:'bar',barWidth:19,showBackground:true,backgroundStyle:{color:'#f1f5fb'},itemStyle:{color:accent,borderRadius:[0,5,5,0]},label:{show:true,position:'right',formatter:p=>p.value+' 人 · '+(100*p.value/subset.length).toFixed(1)+'%'},data:rank.map(c=>({value:c.n,metric:c.id}))}]})
+ chart('ranking',Math.max(250,rank.length*39+45),{grid:{top:12,bottom:30,left:221,right:112},tooltip:{...tip,formatter:p=>esc(p.name)+'  '+p.value+' 人'},xAxis:{type:'value',minInterval:1,max:Math.max(1,rank[0].n)},yAxis:{type:'category',inverse:true,data:rank.map(c=>c.id+' '+c.name),axisLabel:{width:210,overflow:'truncate',fontSize:13,interval:0}},series:[{type:'bar',barWidth:19,showBackground:true,backgroundStyle:{color:'#f1f5fb'},itemStyle:{color:accent,borderRadius:[0,5,5,0]},label:{show:true,position:'right',formatter:p=>p.value+' 人 · '+(100*p.value/subset.length).toFixed(1)+'%'},data:rank.map(c=>({value:c.n,metric:c.id}))}]})
  const nodes=[],links=[],labels={}
  for(const r of [...subset].sort((a,b)=>a.code.localeCompare(b.code))){
   labels[r.code]=r.code+'   '+r.selected.length+' 张'
