@@ -128,6 +128,14 @@ function clockTick(){
  if(S.elapsed[stage]%5===0)save()
 }
 function initPath(){
+ // 旧草稿只有汇总答案，沿用到首个适用环节，避免凭空增加多次投票。
+ if(!S.firstVotes){
+  S.firstVotes={A:{},B:{},C:{},D:{}}
+  for(const [id,v] of Object.entries(S.a)){
+   const k=byId[id]?.phases[0]
+   if(k)S.firstVotes[k][id]=v
+  }
+ }
  S.done??={2:0,3:0}
  S.cursor??={2:0,3:0}
  if(!S.picks){
@@ -215,12 +223,19 @@ function go(i){reconcile()
  if(i!==S.at)visibleVotes=null
  else if(nextStage!==stage)visibleVotes=new Set()
  stage=nextStage;S.at=i;S.visits.push([i,now()]);active=null;query='';filter='all';save();nav();render();window.scrollTo(0,0)}
-function card(m,mode){let id=m.id,show=!mode||!visibleVotes||visibleVotes.has(id)||filter!=='all',chosen=show&&mode===2?S.picks[stage].includes(id):false,va=show?(mode===0?S.train:S.a)[id]:undefined
+function card(m,mode){let id=m.id,show=!mode||!visibleVotes||visibleVotes.has(id)||filter!=='all',chosen=show&&mode===2?S.picks[stage].includes(id):false,va=show?(mode===0?S.train:S.firstVotes[stage])[id]:undefined
 return '<article id="'+id+'" class="'+(chosen?'sel':'')+'"><span class="id">'+id+'</span>'+(mode?'<span class="stageLabel">'+m.phases.map(k=>stages[k]).join(' · ')+(m.scope?.includes('延伸')?' · 延伸观察':'')+'</span>':'')+'<h3>'+esc(m.name)+'</h3><p>'+esc(m.definition)+'</p><small>示例　'+esc(m.example)+'</small><div class="actions">'+(mode===2?['保留','不保留'].map((label,i)=>'<button class="'+((show&&(i?S.skip[stage][id]:chosen))?'chosen':'')+'" onclick="keep(&quot;'+id+'&quot;,'+(i===0)+')">'+label+'</button>').join(''):ans.map(([v,l])=>'<button class="'+(v===va?'chosen':'')+'" onclick="vote(\''+id+'\',\''+v+'\','+mode+')">'+l+'</button>').join(''))+'</div></article>'}
-function vote(id,v,m){let db=m?S.a:S.train;if(m&&v!=='1'&&S.keep.includes(id)){if(!confirm('修改后将同时移除第二轮选择和已贴的该卡，是否继续？'))return;deselect(id)}if(m&&db[id]!==v){S.done[2]=Math.min(S.done[2],sequence.indexOf(stage));S.done[3]=S.cursor[3]=0;S.mapConfirmed=false;
+function vote(id,v,m){
+ const db=m?S.a:S.train
+ const localVote=v
+ // 第一轮只汇总当前有效的选择，不改变原答卷结构。
+ if(m&&sequence.some(k=>k!==stage&&S.firstVotes[k][id]==='1'))v='1'
+ if(m&&v!=='1'&&S.keep.includes(id)){if(!confirm('修改后将同时移除第二轮选择和已贴的该卡，是否继续？'))return;deselect(id)}if(m&&db[id]!==v){S.done[2]=Math.min(S.done[2],sequence.indexOf(stage));S.done[3]=S.cursor[3]=0;S.mapConfirmed=false;
  if((db[id]==='1')!==(v==='1')){S.done[3]=0;S.cursor[3]=0;for(const k of sequence)delete S.skip[k][id]}
  if(v!=='1'&&!Object.entries(S.a).some(([k,x])=>k!==id&&x==='1'))S.done[2]=Math.min(3,S.done[2])
- }if(m)visibleVotes?.add(id);db[id]=v;if(m)S.times[id]=now();save();nav();if(m&&filter!=='all')bank();else $('#'+id).outerHTML=card(m?byId[id]:practice.find(c=>c.id===id),m);progress()}
+ }
+ if(m){S.firstVotes[stage][id]=localVote;visibleVotes?.add(id)}
+ db[id]=v;if(m)S.times[id]=now();save();nav();if(m&&filter!=='all')bank();else $('#'+id).outerHTML=card(m?byId[id]:practice.find(c=>c.id===id),m);progress()}
 function deselect(id){for(const k of sequence)S.picks[k]=S.picks[k].filter(x=>x!==id);S.keep=S.keep.filter(k=>k!==id);S.pos=S.pos.filter(p=>p.id!==id)}
 function keep(id,want){
  const selected=S.picks[stage]
@@ -242,7 +257,7 @@ function progress(){if(S.at===2||S.at===3)pathUI();let n=S.at===2?Object.keys(S.
 function bank(){
  const base=cards.filter(m=>S.at===2||S.a[m.id]==='1')
  const group=k=>base.filter(m=>k==='all'||m.phases.includes(k))
- let all=group(stage).filter(m=>S.at===3?(filter==='all'||(S.picks[stage].includes(m.id)?'keep':S.skip[stage][m.id]?'skip':'empty')===filter):filter==='all'||(S.a[m.id]??'empty')===filter).filter(m=>[m.id,m.name,m.definition,m.example].join(' ').toLowerCase().includes(query.toLowerCase()));$('#grid').innerHTML=all.map(m=>card(m,S.at-1)).join('')||'<p>'+(S.at===3&&!query&&filter==='all'?'此环节暂无候选卡，请确认后继续。':'当前条件下没有卡片。')+'</p>';progress()}
+ let all=group(stage).filter(m=>S.at===3?(filter==='all'||(S.picks[stage].includes(m.id)?'keep':S.skip[stage][m.id]?'skip':'empty')===filter):filter==='all'||(filter==='empty'?!S.a[m.id]:S.firstVotes[stage][m.id]===filter)).filter(m=>[m.id,m.name,m.definition,m.example].join(' ').toLowerCase().includes(query.toLowerCase()));$('#grid').innerHTML=all.map(m=>card(m,S.at-1)).join('')||'<p>'+(S.at===3&&!query&&filter==='all'?'此环节暂无候选卡，请确认后继续。':'当前条件下没有卡片。')+'</p>';progress()}
 function render(){
 if(S.at===0)main.innerHTML='<div class="sheet"><div class="kick">01　 /　 个人观察</div><h1>上次用 Agent，你的体验怎么样？</h1><p>回想最近一次你和 Agent（智能体）一起完成任务的经历。用自己的话说说你做了什么、哪里卡住了、哪一步最顺手。</p><div class="inputs profile">'+profileFields()+'</div><div class="call">请填写参与者编号、学院、专业，并至少回答 3 题后再进入练习。建议优先回答前 3 题。请勿填写姓名或联系方式。</div>'+[
  ['上次你用 Agent 完成了什么任务？','你想得到什么结果？'],
@@ -252,7 +267,7 @@ if(S.at===0)main.innerHTML='<div class="sheet"><div class="kick">01　 /　 个�
  ['下次再用，你最希望 Agent 改进什么？（选填）','可以说一个具体的改进建议。']
 ].map(([title,hint],i)=>label('q'+(i+1),(i+1)+'．'+title,true,hint)).join('')+'<br>'+act('进入练习',1)+'</div>'
 else if(S.at===1)main.innerHTML='<div class="kick">02　 /　 操作练习</div><h1>先试三张练习卡</h1><p>下面的指标中，哪些与你评价这次读书会的体验有关，而且很重要？有些指标可能与体验无关，请自行判断。本次练习不计入正式结果。</p><div class="grid practice">'+practice.map(m=>card(m,0)).join('')+'</div><div class="call">相关且重要，选“重要”。无关或不重要，选“不重要”。看不懂或暂时拿不准，选“无法判断”。</div>'+act('开始第一轮',2)
-else if(S.at===2||S.at===3){let a=S.at===2;main.innerHTML='<div class="flex apart"><h1>'+(a?'这张卡能帮你判断体验吗？':'最希望保留哪些指标？')+'</h1></div><p>'+'假设你是 Agent 的设计者。在“'+stages[stage]+'”环节，'+(a?'哪些指标对判断你设计的 Agent 是否好用很重要？请逐张判断，数量不限。':'从第一轮标为“重要”的指标中，你会保留哪些来判断 Agent 是否好用？不必选满，倒计时结束后仍可作答。')+'</p><div id="stages" aria-label="协作环节"></div><div id="topPath"></div><small>切换环节后，按钮会取消高亮，已保存的答案仍计入进度。'+(a?'同编号卡片共用一个答案，重新选择会更新原答案。':'各环节独立计数，任务地图按编号去重。')+'</small><div class="toolbar"><input type="search"  placeholder="按卡号、名称或文字检索" id="query" oninput="query=this.value;bank()">'+(a?'<select id="decisionFilter" aria-label="判断状态" onchange="filter=this.value;bank()"><option value="all">全部卡片</option><option value="empty">仅未判断</option><option value="1">重要</option><option value="0">不重要</option><option value="NA">无法判断</option></select>':'<select id="decisionFilter" aria-label="保留状态" onchange="filter=this.value;bank()"><option value="all">全部候选卡</option><option value="empty">仅未判断</option><option value="keep">已保留</option><option value="skip">不保留</option></select>')+'<div class="meter"><i id="bar"></i></div><span id="picks"></span></div><div class="grid" id="grid"></div>';bank()}
+else if(S.at===2||S.at===3){let a=S.at===2;main.innerHTML='<div class="flex apart"><h1>'+(a?'这张卡能帮你判断体验吗？':'最希望保留哪些指标？')+'</h1></div><p>'+'假设你是 Agent 的设计者。在“'+stages[stage]+'”环节，'+(a?'哪些指标对判断你设计的 Agent 是否好用很重要？请逐张判断，数量不限。':'从第一轮标为“重要”的指标中，你会保留哪些来判断 Agent 是否好用？不必选满，倒计时结束后仍可作答。')+'</p><div id="stages" aria-label="协作环节"></div><div id="topPath"></div><small>切换环节后，按钮会取消高亮，已保存的答案仍计入进度。'+(a?'同一指标只要在任一环节选为“重要”，就会进入第二轮。':'各环节独立计数，任务地图按编号去重。')+'</small><div class="toolbar"><input type="search"  placeholder="按卡号、名称或文字检索" id="query" oninput="query=this.value;bank()">'+(a?'<select id="decisionFilter" aria-label="判断状态" onchange="filter=this.value;bank()"><option value="all">全部卡片</option><option value="empty">仅未判断</option><option value="1">重要</option><option value="0">不重要</option><option value="NA">无法判断</option></select>':'<select id="decisionFilter" aria-label="保留状态" onchange="filter=this.value;bank()"><option value="all">全部候选卡</option><option value="empty">仅未判断</option><option value="keep">已保留</option><option value="skip">不保留</option></select>')+'<div class="meter"><i id="bar"></i></div><span id="picks"></span></div><div class="grid" id="grid"></div>';bank()}
 else if(S.at===4)board()
 else {let u=S.keep.filter(pending);main.innerHTML='<div class="sheet"><div class="kick">06　 /　 讨论记录</div><h1>同一张卡，理由一样吗？</h1><p>先保留个人判断，再记录分歧和遗漏。'+(location.protocol==='file:'?'请点击页面右上方的“下载答卷”，将文件交给主持人。':'内测答卷仅保存在本机，不会提交。')+'</p><div class="call">第一轮已判断 '+Object.keys(S.a).length+' / 118　·　第二轮保留 '+S.keep.length+' 张　·　共贴 '+S.pos.length+' 次。'+(u.length?'<br>待放入流程　'+u.join('、'):'')+'</div>'+label('pair','容易混淆的卡号与区别',true,'填写两个卡号和理由，也可填“没有”')+label('group','小组内有哪些不同意见？',true,'写下卡号、步骤与理由')+label('extra','还有哪些问题没有被覆盖？',true,'选填')+'<h3 style="margin-top:26px">全部贴卡记录</h3><div class="notes">'+S.pos.map(p=>'<div>'+esc(mapTitle(p.s))+'　 /　'+esc(stepName(p.s,p.t))+'　·　<strong>'+p.id+' '+esc(byId[p.id].name)+'</strong><br>'+esc(p.why)+'</div>').join('')+'</div><p>参与者编号（必填）</p>'+note('code','签到编号')+'<p id="feedback" role="status"></p></div>'}}
 const mapTitle=s=>s===maps.length?'自定义 · '+(S.notes.own_major||'自选学科')+' · '+(S.notes.own_task||'我的作业'):maps[s].id+' '+maps[s].major+' · '+maps[s].title
